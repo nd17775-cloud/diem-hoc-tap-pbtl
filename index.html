@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Theo dõi điểm học tập PBTL</title>
-<meta name="claude:search" content="Ứng dụng web hai tab cho trung đội: nhập điểm học tập với biểu đồ đường theo từng tháng, và chấm điểm nội vụ theo bộ tiêu chí tự chỉnh, có bảng xếp hạng các trung đội trong tháng. Giao diện như bảng vẽ biểu đồ trên giấy kẻ ô, tông xanh rêu và vàng đồng, nền là tấm áp phích Việt Nam làm mờ nhẹ, có chế độ sáng và tối.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<meta name="claude:search" content="Ứng dụng web hai tab cho trung đội: nhập điểm học tập với biểu đồ đường theo từng tháng, và chấm điểm nội vụ theo bộ tiêu chí tự chỉnh, có bảng xếp hạng các trung đội trong tháng. Giao diện như bảng vẽ biểu đồ trên giấy kẻ ô, tông xanh rêu và vàng đồng, nền là tấm áp phích Việt Nam làm mờ nhẹ, có thể tải bảng điểm và kết quả nội vụ về file Excel để in, có chế độ sáng và tối.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
@@ -84,6 +85,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:i
 :root[data-theme="dark"] body::before{opacity:.15}
 .hero,.ledger,.backup{background:color-mix(in srgb,var(--bg) 78%,transparent);padding:16px;border-radius:4px}
 .hero{padding-bottom:18px}
+.xl{border-color:var(--olive);color:var(--olive)}
 </style>
 </head>
 <body>
@@ -124,6 +126,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:i
 <div><label for="selP">Người</label><select id="selP"></select></div>
 <div><label for="selM">Tháng tra cứu</label><select id="selM"></select></div>
 </div>
+<div class="row"><button class="xl" id="xlsA">Tải Excel (tháng đang xem)</button><button class="xl" id="xlsAall">Tải Excel (toàn bộ dữ liệu)</button></div>
+<div class="msg" id="msgX"></div>
 <h3 id="ct"></h3>
 <div class="stats" id="stats"></div>
 <div id="chart"></div>
@@ -173,6 +177,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:i
 <section class="board">
 <h2>Kết quả nội vụ trong tháng</h2>
 <div class="grid"><div><label for="selNM">Tháng tra cứu</label><select id="selNM"></select></div></div>
+<div class="row"><button class="xl" id="xlsC">Tải Excel (tháng đang xem)</button><button class="xl" id="xlsCall">Tải Excel (toàn bộ dữ liệu)</button></div>
+<div class="msg" id="msgXC"></div>
 <h3 id="ct3"></h3>
 <div class="stats" id="stats3"></div>
 <div class="rank" id="rank3"></div>
@@ -469,6 +475,80 @@ $('imp3').addEventListener('click', () => {
   saveN(); renderN();
   say('msgN3', 'Đã nhập ' + ok + ' lần chấm' + (bad ? ', bỏ qua ' + bad + ' mục lỗi.' : '.'), bad > 0);
 });
+
+/* ---- Xuất file Excel để in ---- */
+const HOSTED = !!(window.claude && window.claude.use);
+let DL = null;
+if (HOSTED) { try { window.claude.use('downloads').then(d => { DL = d; }, () => {}); } catch (e) {} }
+const xd = s => { const [y, m, d] = s.split('-').map(Number); return { t: 'n', v: Date.UTC(y, m - 1, d) / 864e5 + 25569, z: 'dd/mm/yyyy' }; };
+const stamp = () => { const t = new Date(); return pad(t.getDate()) + '/' + pad(t.getMonth() + 1) + '/' + t.getFullYear(); };
+const byText = (a, b) => String(a).localeCompare(String(b), 'vi');
+
+function sheet(aoa, widths) {
+  const ws = XLSX.utils.aoa_to_sheet(aoa), n = widths.length;
+  ws['!cols'] = widths.map(w => ({ wch: w }));
+  ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: n - 1 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: n - 1 } }];
+  return ws;
+}
+async function saveXlsx(wb, name, msgId) {
+  const buf = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  try {
+    if (DL) await DL.save({ filename: name, data: buf });
+    else if (HOSTED) return say(msgId, 'Khung xem này chưa cho tải file. Hãy thử lại sau vài giây hoặc mở trang bằng trình duyệt.', true);
+    else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+      a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    say(msgId, 'Đã tạo file ' + name + '.');
+  } catch (e) { say(msgId, e && e.code === 'declined' ? 'Bạn đã hủy việc tải file.' : 'Không tải được file Excel trên thiết bị này.', true); }
+}
+const noLib = id => typeof XLSX === 'undefined' ? (say(id, 'Chưa tải được công cụ tạo file Excel. Hãy kiểm tra kết nối mạng rồi tải lại trang.', true), true) : false;
+
+function exportScores(all) {
+  if (noLib('msgX')) return;
+  const tv = $('selT').value, pv = $('selP').value, ym = $('selM').value;
+  const f = all ? rows.slice() : rows.filter(r => (!tv || r.t === tv) && (!pv || r.n === pv) && r.d.slice(0, 7) === ym);
+  if (!f.length) return say('msgX', 'Chưa có dữ liệu để xuất.', true);
+  const sub = (all ? 'Toàn bộ dữ liệu' : monLabel(ym) + ' – Trung đội: ' + (tv || 'tất cả') + ' – Người: ' + (pv || 'tất cả')) + ' – Ngày xuất: ' + stamp();
+  f.sort((a, b) => a.d.localeCompare(b.d) || byText(a.t, b.t) || byText(a.n, b.n));
+  const a1 = [['BẢNG ĐIỂM HỌC TẬP PBTL'], [sub], [], ['STT', 'Ngày', 'Trung đội', 'Họ tên', 'Môn', 'Điểm']].concat(f.map((r, i) => [i + 1, xd(r.d), r.t, r.n, r.s, r.v]));
+  const g = {};
+  f.forEach(r => { const k = [r.t, r.n, r.s].join('\u0001'); (g[k] = g[k] || []).push(r.v); });
+  const a2 = [['TỔNG HỢP ĐIỂM HỌC TẬP PBTL'], [sub], [], ['STT', 'Trung đội', 'Họ tên', 'Môn', 'Số lần', 'Trung bình', 'Cao nhất', 'Thấp nhất']].concat(
+    Object.keys(g).sort(byText).map((k, i) => { const [t, n, m] = k.split('\u0001'), v = g[k]; return [i + 1, t, n, m, v.length, num(v.reduce((x, y) => x + y, 0) / v.length), Math.max(...v), Math.min(...v)]; }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, sheet(a1, [6, 12, 18, 26, 18, 8]), 'Bảng điểm');
+  XLSX.utils.book_append_sheet(wb, sheet(a2, [6, 18, 26, 18, 9, 12, 10, 10]), 'Tổng hợp');
+  saveXlsx(wb, all ? 'diem-hoc-tap_tat-ca.xlsx' : 'diem-hoc-tap_T' + ym.slice(5) + '-' + ym.slice(0, 4) + '.xlsx', 'msgX');
+}
+
+function exportNoiVu(all) {
+  if (noLib('msgXC')) return;
+  const ym = $('selNM').value;
+  const f = all ? nv.slice() : nv.filter(r => r.d.slice(0, 7) === ym);
+  if (!f.length) return say('msgXC', 'Chưa có dữ liệu để xuất.', true);
+  const sub = (all ? 'Toàn bộ dữ liệu' : monLabel(ym)) + ' – Ngày xuất: ' + stamp();
+  f.sort((a, b) => a.d.localeCompare(b.d) || byText(a.t, b.t));
+  const names = [];
+  f.forEach(r => r.items.forEach(i => { if (!names.includes(i[0])) names.push(i[0]); }));
+  const a1 = [['KẾT QUẢ CHẤM ĐIỂM NỘI VỤ PBTL'], [sub], [], ['STT', 'Ngày', 'Trung đội', 'Người chấm'].concat(names, ['Tổng điểm', 'Điểm tối đa', 'Ghi chú'])].concat(
+    f.map((r, i) => [i + 1, xd(r.d), r.t, r.by || ''].concat(names.map(n => { const it = r.items.find(x => x[0] === n); return it ? it[1] : ''; }), [r.v, r.m, r.note || ''])));
+  const g = {};
+  f.forEach(r => { const t = g[r.t] = g[r.t] || { v: 0, m: 0, c: 0 }; t.v += r.v; t.m += r.m; t.c++; });
+  const rk = Object.keys(g).sort((x, y) => g[y].v / g[y].m - g[x].v / g[x].m || byText(x, y));
+  const a2 = [['XẾP HẠNG NỘI VỤ CÁC TRUNG ĐỘI'], [sub], [], ['Xếp hạng', 'Trung đội', 'Số lần chấm', 'Điểm trung bình', 'Điểm tối đa trung bình', 'Tỉ lệ (%)']].concat(
+    rk.map((k, i) => [i + 1, k, g[k].c, num(g[k].v / g[k].c), num(g[k].m / g[k].c), num(g[k].v / g[k].m * 100)]));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, sheet(a1, [6, 12, 16, 18].concat(names.map(() => 16), [11, 12, 26])), 'Chấm nội vụ');
+  XLSX.utils.book_append_sheet(wb, sheet(a2, [10, 18, 12, 16, 22, 11]), 'Xếp hạng');
+  saveXlsx(wb, all ? 'cham-noi-vu_tat-ca.xlsx' : 'cham-noi-vu_T' + ym.slice(5) + '-' + ym.slice(0, 4) + '.xlsx', 'msgXC');
+}
+$('xlsA').addEventListener('click', () => exportScores(false));
+$('xlsAall').addEventListener('click', () => exportScores(true));
+$('xlsC').addEventListener('click', () => exportNoiVu(false));
+$('xlsCall').addEventListener('click', () => exportNoiVu(true));
 
 /* ---- Chuyển tab theo địa chỉ #nhap-diem / #noi-vu ---- */
 function route() {
