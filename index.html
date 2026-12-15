@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
+<head><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#44551f" media="(prefers-color-scheme: light)">
@@ -1603,4 +1603,123 @@ route();
 })();
 </script>
 </body>
+<script>
+(function () {
+  const SUPABASE_URL = 'https://uiouuhqbkuoaqwvmsvix.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVpb3V1aHFia3VvYXF3dm1zdml4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMzcwNjksImV4cCI6MjExMjgxMzA2OX0.f_RiFqvWbCff-v_uA4ibgi-L-JCNdWPPu1ZF5LGPcKg';
+
+  function getClient() {
+    if (!window.supabase || !SUPABASE_URL.startsWith('http')) return null;
+    return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      db: { schema: 'bttd' }
+    });
+  }
+
+  function getActiveRoom() {
+    try {
+      const sess = JSON.parse(sessionStorage.getItem('auth-sess') || localStorage.getItem('auth-sess') || 'null');
+      if (sess && sess.room) return sess.room;
+      const acct = JSON.parse(localStorage.getItem('auth-v1') || 'null');
+      return acct && acct.room ? acct.room : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Ghi dữ liệu chi tiết vào các bảng chuẩn để truy vấn SQL / báo cáo
+  window.syncNormalizedToSupabase = async function (accountId = null) {
+    const sb = getClient();
+    if (!sb) return;
+
+    if (Array.isArray(window.rows) && window.rows.length) {
+      const trPayload = window.rows.map(r => ({
+        id: r.id,
+        account_id: accountId,
+        platoon: r.t,
+        full_name: r.n,
+        record_date: r.d,
+        distance_m: r.m,
+        activity_type: r.k,
+        rocket_op_min: r.r,
+        b72_violations: r.p,
+        run_time_sec: r.c,
+        updated_at_ms: r.u || Date.now(),
+        deleted_at_ms: null
+      }));
+      await sb.from('training_results').upsert(trPayload, { onConflict: 'id' });
+    }
+
+    if (Array.isArray(window.nv) && window.nv.length) {
+      const nvPayload = window.nv.map(r => ({
+        id: r.id,
+        account_id: accountId,
+        platoon: r.t,
+        inspector_name: r.by || null,
+        inspection_date: r.d,
+        total_score: r.v,
+        max_total_score: r.m,
+        note: r.note || null,
+        updated_at_ms: r.u || Date.now(),
+        deleted_at_ms: null
+      }));
+      await sb.from('barracks_inspections').upsert(nvPayload, { onConflict: 'id' });
+
+      const itemRows = [];
+      window.nv.forEach(r => {
+        if (!Array.isArray(r.items)) return;
+        r.items.forEach(it => {
+          itemRows.push({
+            inspection_id: r.id,
+            criterion_name: it[0],
+            score: it[1],
+            max_score: it[2]
+          });
+        });
+      });
+      if (itemRows.length) {
+        await sb.from('barracks_inspection_items').delete().in('inspection_id', window.nv.map(r => r.id));
+        await sb.from('barracks_inspection_items').insert(itemRows);
+      }
+    }
+  };
+
+  // Lưu bản đồng bộ theo room_code vào bttd.encrypted_rooms
+  window.saveRoomToSupabase = async function (blob) {
+    const sb = getClient();
+    const room = getActiveRoom();
+    if (!sb || !room || !blob) return false;
+    const { error } = await sb
+      .from('encrypted_rooms')
+      .upsert({ room_code: room, payload: blob, updated_at: new Date().toISOString() }, { onConflict: 'room_code' });
+    return !error;
+  };
+
+  window.loadRoomFromSupabase = async function () {
+    const sb = getClient();
+    const room = getActiveRoom();
+    if (!sb || !room) return null;
+    const { data, error } = await sb
+      .from('encrypted_rooms')
+      .select('payload')
+      .eq('room_code', room)
+      .maybeSingle();
+    if (error || !data) return null;
+    return data.payload;
+  };
+})();
+</script>
+```[cite: 1]
+
+---
+
+### 4. Triển khai file `index.html` và kiểm tra chạy chung
+
+1. **Đặt file `index.html` vào nơi phục vụ web:**
+   * Nếu project sẵn có là web tĩnh hoặc frontend (Vite, Next.js `public/`, Netlify, Vercel, GitHub Pages...), đặt `index.html` vào thư mục tĩnh (ví dụ `/thanh-tich/` hoặc `public/thanh-tich.html`) để mở bằng `https://...` (vì PWA / Service Worker cần `https` hoặc `localhost`)[cite: 1].
+   * Nếu project sẵn có chỉ là một project Supabase backend (chưa có web host), bạn có thể host `index.html` trên GitHub Pages / Vercel / Cloudflare Pages và trỏ thẳng tới URL + anon key của project Supabase này.
+2. **Kiểm tra dữ liệu trong Supabase:**
+   * Mở ứng dụng, tạo tài khoản/đăng nhập, nhập 1 kết quả ở tab **Nhập điểm** và 1 phiếu ở tab **Chấm điểm nội vụ**[cite: 1].
+   * Vào **Supabase -> Table Editor** -> chọn schema `bttd` để kiểm tra dòng dữ liệu mới xuất hiện, đồng thời kiểm tra các bảng/chức năng của dự án cũ vẫn chạy bình thường.
+
+Nếu bạn cho biết project có sẵn đang dùng khung nào (ví dụ Next.js, React + Vite, HTML thuần, hay chỉ là project Supabase), mình có thể chỉ chính xác vị trí đặt file và cách gắn biến môi trường cho khung đó.
 </html>
