@@ -663,7 +663,6 @@ function applyHl() {
   $('table').querySelectorAll('tbody tr').forEach(tr => tr.classList.toggle('on', tr.cells[2].textContent === who));
 }
 
-// Bấm chú thích, đường hoặc điểm để tô đậm; bấm lại để bỏ
 ['legend', 'chart'].forEach(id => $(id).addEventListener('click', e => {
   const el = e.target.closest('[data-i]');
   if (!el) return;
@@ -950,20 +949,146 @@ const colName = n => { let s = ''; for (n++; n > 0; n = Math.floor((n - 1) / 26)
 function buildSimpleXlsx(title, head, dataRows) {
   const sst = [], sidx = new Map();
   const S = t => { t = String(t); if (!sidx.has(t)) { sidx.set(t, sst.length); sst.push(t); } return sidx.get(t); };
-  const cell = (c, r, v, isHead) => {
-    const ref = colName(c) + r, st = isHead ? ' s="1"' : '';
-    if (typeof v === 'number') return '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>';
-    return '<c r="' + ref + '"' + st + ' t="s"><v>' + S(v) + '</v></c>';
+
+  // 0: Mặc định
+  // 1: Tiêu đề lớn của file (to, đậm, căn giữa, nền xanh nhạt, viền đậm)
+  // 2: Tiêu đề từng bảng (đậm, chữ trắng, nền xanh rêu đậm, căn giữa, viền đậm)
+  // 3: Tiêu đề cột (đậm, chữ trắng, nền xanh rêu, căn giữa, wrap text, viền đậm)
+  // 4: Dữ liệu dòng lẻ (căn giữa, viền rõ)
+  // 5: Dữ liệu dòng chẵn (căn giữa, nền xanh nhạt, viền rõ)
+  // 6: Cột Ghi chú (căn trái, căn giữa dọc, wrap text, viền rõ)
+  const cell = (c, r, v, st) => {
+    const ref = colName(c) + r;
+    if (typeof v === 'number' && !isNaN(v)) return '<c r="' + ref + '" s="' + st + '"><v>' + v + '</v></c>';
+    return '<c r="' + ref + '" s="' + st + '" t="s"><v>' + S(v) + '</v></c>';
   };
-  const xmlRows = [
-    '<row r="1"><c r="A1" t="s"><v>' + S(title) + '</v></c></row>',
-    '<row r="2">' + head.map((h, i) => cell(i, 2, h, true)).join('') + '</row>'
-  ];
-  dataRows.forEach((rw, idx) => {
-    xmlRows.push('<row r="' + (idx + 3) + '">' + rw.map((v, c) => cell(c, idx + 3, v == null ? '' : v, false)).join('') + '</row>');
-  });
-  const sheetXml = XH + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' + xmlRows.join('') + '</sheetData></worksheet>';
-  const styles = XH + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="12"/><name val="Times New Roman"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF44551F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/></border></borders><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>';
+
+  const xmlRows = [];
+  const merges = [];
+  let rowNum = 1;
+
+  const isScore11 = head.length === 11;
+  const maxCols = isScore11 ? 7 : Math.max(1, head.length);
+  const lastRef = colName(maxCols - 1);
+
+  let rTitle = '<c r="A' + rowNum + '" s="1" t="s"><v>' + S(title) + '</v></c>';
+  for (let i = 1; i < maxCols; i++) rTitle += '<c r="' + colName(i) + rowNum + '" s="1"/>';
+  xmlRows.push('<row r="' + rowNum + '" ht="34" customHeight="1">' + rTitle + '</row>');
+  merges.push('<mergeCell ref="A' + rowNum + ':' + lastRef + rowNum + '"/>');
+  rowNum += 2;
+
+  function pushTable(tableTitle, headers, rowsData, noteColIdx) {
+    const tLastRef = colName(headers.length - 1);
+
+    let rt = '<c r="A' + rowNum + '" s="2" t="s"><v>' + S(tableTitle) + '</v></c>';
+    for (let i = 1; i < headers.length; i++) rt += '<c r="' + colName(i) + rowNum + '" s="2"/>';
+    xmlRows.push('<row r="' + rowNum + '" ht="26" customHeight="1">' + rt + '</row>');
+    if (headers.length > 1) {
+      merges.push('<mergeCell ref="A' + rowNum + ':' + tLastRef + rowNum + '"/>');
+    }
+    rowNum++;
+
+    xmlRows.push(
+      '<row r="' + rowNum + '" ht="30" customHeight="1">' +
+      headers.map((h, i) => cell(i, rowNum, h, 3)).join('') +
+      '</row>'
+    );
+    rowNum++;
+
+    rowsData.forEach((rw, idx) => {
+      const baseSt = (idx % 2 === 1) ? 5 : 4;
+      xmlRows.push(
+        '<row r="' + rowNum + '" ht="24" customHeight="1">' +
+        rw.map((v, c) => cell(c, rowNum, v == null ? '' : v, c === noteColIdx ? 6 : baseSt)).join('') +
+        '</row>'
+      );
+      rowNum++;
+    });
+
+    rowNum += 2;
+  }
+
+  if (isScore11) {
+    pushTable(
+      'BẢNG 1: THÔNG TIN CHUNG',
+      ['STT', 'Ngày', 'Trung đội', 'Họ tên'],
+      dataRows.map(r => [r[0], r[1], r[2], r[3]]),
+      -1
+    );
+
+    pushTable(
+      'BẢNG 2: THỂ LỰC',
+      ['STT', 'Họ tên', 'Trung đội', 'Cự ly (m)', 'Loại', 'Thời gian (phút:giây)', 'Kéo xà (lần)'],
+      dataRows.map(r => [r[0], r[3], r[2], r[4], r[5], r[6], r[7]]),
+      -1
+    );
+
+    pushTable(
+      'BẢNG 3: CHUYÊN NGÀNH TÊN LỬA',
+      ['STT', 'Họ tên', 'Trung đội', 'Thao tác tên lửa', 'Phạm quy B72', 'Ghi chú'],
+      dataRows.map(r => [r[0], r[3], r[2], r[8], r[9], r[10]]),
+      5
+    );
+  } else {
+    pushTable(title, head, dataRows, -1);
+  }
+
+  const colWidths = isScore11 ? [8, 22, 18, 18, 15, 22, 16] : Array(maxCols).fill(16);
+  const colsXml = '<cols>' + colWidths.map((w, i) =>
+    '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'
+  ).join('') + '</cols>';
+
+  const mergeXml = '<mergeCells count="' + merges.length + '">' + merges.join('') + '</mergeCells>';
+
+  const sheetXml = XH +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    colsXml +
+    '<sheetData>' + xmlRows.join('') + '</sheetData>' +
+    mergeXml +
+    '</worksheet>';
+
+  const styles = XH +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="4">' +
+      '<font><sz val="12"/><name val="Times New Roman"/></font>' +
+      '<font><b/><sz val="16"/><color rgb="FF1B2420"/><name val="Times New Roman"/></font>' +
+      '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/></font>' +
+      '<font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/></font>' +
+    '</fonts>' +
+    '<fills count="6">' +
+      '<fill><patternFill patternType="none"/></fill>' +
+      '<fill><patternFill patternType="gray125"/></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFE4EADF"/><bgColor indexed="64"/></patternFill></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FF2D3A14"/><bgColor indexed="64"/></patternFill></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FF44551F"/><bgColor indexed="64"/></patternFill></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFF4F6F0"/><bgColor indexed="64"/></patternFill></fill>' +
+    '</fills>' +
+    '<borders count="3">' +
+      '<border><left/><right/><top/><bottom/></border>' +
+      '<border>' +
+        '<left style="medium"><color rgb="FF1B2420"/></left>' +
+        '<right style="medium"><color rgb="FF1B2420"/></right>' +
+        '<top style="medium"><color rgb="FF1B2420"/></top>' +
+        '<bottom style="medium"><color rgb="FF1B2420"/></bottom>' +
+      '</border>' +
+      '<border>' +
+        '<left style="thin"><color rgb="FF44551F"/></left>' +
+        '<right style="thin"><color rgb="FF44551F"/></right>' +
+        '<top style="thin"><color rgb="FF44551F"/></top>' +
+        '<bottom style="thin"><color rgb="FF44551F"/></bottom>' +
+      '</border>' +
+    '</borders>' +
+    '<cellXfs count="7">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="3" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="2" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="2" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="5" borderId="2" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="2" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+    '</cellXfs>' +
+    '</styleSheet>';
+
   return zipStore([
     ['[Content_Types].xml', XH + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>'],
     ['_rels/.rels', XH + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
@@ -985,7 +1110,7 @@ function buildSimpleDocx(title, head, dataRows) {
     dataRows.map(rw => '<w:tr>' + rw.map(v => tc(v == null ? '' : String(v), false)).join('') + '</w:tr>').join('') + '</w:tbl>';
   const doc = XH + '<w:document ' + W + '><w:body><w:p><w:r><w:b/><w:t>' + xe(title) + '</w:t></w:r></w:p>' + tbl + '</w:body></w:document>';
   return zipStore([
-    ['[Content_Types].xml', XH + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['[Content_Types].xml', XH + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-package.document.wordprocessingml.document.main+xml"/></Types>'],
     ['_rels/.rels', XH + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
     ['word/_rels/document.xml.rels', XH + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>'],
     ['word/document.xml', doc]
@@ -1011,7 +1136,7 @@ function exportScoreSet(list, title, baseName, kind, msgId) {
     return [i + 1, fmt(r.d), r.t, r.n, r.m ?? '', r.k ?? '', r.c != null ? secToMinSec(r.c) : '', r.xa ?? '', ms != null ? secToMinSec(ms) : '', r.p ?? '', r.note ?? ''];
   });
   if (kind === 'xlsx') triggerDownload(buildSimpleXlsx(title, head, data), baseName + '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', msgId);
-  else triggerDownload(buildSimpleDocx(title, head, data), baseName + '.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', msgId);
+  else triggerDownload(buildSimpleDocx(title, head, data), baseName + '.docx', 'application/vnd.openxmlformats-package.wordprocessingml.document', msgId);
 }
 
 $('xlsA').addEventListener('click', () => {
@@ -1375,7 +1500,7 @@ renderRosterTable();
   });
 
   setInterval(() => {
-    return; // đã bỏ giới hạn thời gian sử dụng máy
+    return;
     curDev = ensureCurrentDevice();
     if (curDev.status === 'locked') {
       applyDeviceLockUI();
@@ -1436,7 +1561,6 @@ renderRosterTable();
       if (!local) {
         map.set(rd.id, rd);
       } else if (rd.id === DEVICE_ID) {
-        // Nếu admin mở khóa/gia hạn từ xa, ưu tiên trạng thái mở khóa và quota lớn hơn
         if (rd.status === 'active' && local.status === 'locked' && (rd.updatedAt || 0) >= (local.updatedAt || 0)) {
           local.status = 'active';
           local.quotaSec = Math.max(local.quotaSec || 0, rd.quotaSec || 0);
