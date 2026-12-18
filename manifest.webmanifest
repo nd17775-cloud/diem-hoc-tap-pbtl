@@ -1,16 +1,22 @@
 {
-  "name": "Bảng thành tích các trung đội",
-  "short_name": "Thành tích",
-  "description": "Nhập điểm học tập, chấm nội vụ và xem thành tích các trung đội.",
-  "lang": "vi",
+  "name": "Hệ Thống Giám Sát & Quản Lý Thiết Bị Di Động",
+  "short_name": "Quản Lý Thiết Bị",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#2b3516",
-  "theme_color": "#44551f",
+  "background_color": "#2d3722",
+  "theme_color": "#3D4A2E",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "Logo 192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Logo 512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
