@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Hệ Thống Giám Sát &amp; Quản Lý Thiết Bị Di Động (CSS Thuần)</title>
 
-    <!-- Cấu hình Icon & PWA cho Android & iPhone (iOS) -->
     <meta name="theme-color" content="#3D4A2E">
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="mobile-web-app-capable" content="yes">
@@ -15,76 +14,34 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%233D4A2E'/%3E%3Cpath d='M256 64L416 128V256C416 362.5 347.7 458.7 256 490.7C164.3 458.7 96 362.5 96 256V128L256 64Z' fill='%23556B2F' stroke='%23EAB308' stroke-width='16'/%3E%3Cpolygon points='256,155 282,226 358,226 297,270 320,342 256,298 192,342 215,270 154,226 230,226' fill='%23FACC15'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%233D4A2E'/%3E%3Cpath d='M256 64L416 128V256C416 362.5 347.7 458.7 256 490.7C164.3 458.7 96 362.5 96 256V128L256 64Z' fill='%23556B2F' stroke='%23EAB308' stroke-width='16'/%3E%3Cpolygon points='256,155 282,226 358,226 297,270 320,342 256,298 192,342 215,270 154,226 230,226' fill='%23FACC15'/%3E%3C/svg%3E">
 
-    <!-- Phông chữ mềm mại hỗ trợ Tiếng Việt -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Thư viện xử lý Excel (.xlsx) & Word (.docx) -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
-    <!-- Supabase JS SDK (Chạy ngầm khi có cấu hình) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 
     <style>
         :root {
-            --bg-body: #f5f7f2;
-            --bg-card: #ffffff;
-            --bg-soft: #eef2e6;
-            --bg-input: #f8faf5;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --text-heading: #2d3722;
-            --border-color: #cdd7b5;
-            --olive-900: #1e241b;
-            --olive-800: #2d3722;
-            --olive-700: #3d4a2e;
-            --olive-600: #556932;
-            --olive-500: #6f8543;
-            --yellow-400: #facc15;
-            --yellow-300: #fde047;
-            --emerald-600: #059669;
-            --emerald-700: #047857;
-            --amber-600: #d97706;
-            --red-600: #dc2626;
-            --sky-700: #0369a1;
-            --shadow-sm: 0 2px 8px rgba(30, 36, 27, 0.06);
-            --shadow-lg: 0 12px 32px rgba(30, 36, 27, 0.16);
+            --bg-body: #f5f7f2; --bg-card: #ffffff; --bg-soft: #eef2e6; --bg-input: #f8faf5;
+            --text-main: #1e293b; --text-muted: #64748b; --text-heading: #2d3722;
+            --border-color: #cdd7b5; --olive-900: #1e241b; --olive-800: #2d3722;
+            --olive-700: #3d4a2e; --olive-600: #556932; --olive-500: #6f8543;
+            --yellow-400: #facc15; --yellow-300: #fde047; --emerald-600: #059669;
+            --emerald-700: #047857; --amber-600: #d97706; --red-600: #dc2626; --sky-700: #0369a1;
+            --shadow-sm: 0 2px 8px rgba(30, 36, 27, 0.06); --shadow-lg: 0 12px 32px rgba(30, 36, 27, 0.16);
         }
-
         html.dark {
-            --bg-body: #1a2117;
-            --bg-card: #252e20;
-            --bg-soft: #1e261a;
-            --bg-input: #1b2217;
-            --text-main: #f1f5f9;
-            --text-muted: #b6c2a3;
-            --text-heading: #f8fafc;
-            --border-color: #3d4a2e;
+            --bg-body: #1a2117; --bg-card: #252e20; --bg-soft: #1e261a; --bg-input: #1b2217;
+            --text-main: #f1f5f9; --text-muted: #b6c2a3; --text-heading: #f8fafc; --border-color: #3d4a2e;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.6;
-            transition: background 0.25s, color 0.25s;
-        }
-        h1, h2, h3, h4 {
-            font-family: 'Quicksand', sans-serif;
-            color: var(--text-heading);
-        }
-        code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.9em;
-            background: rgba(111, 133, 67, 0.16);
-            padding: 1px 5px;
-            border-radius: 5px;
-        }
-
+        body { font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-body); color: var(--text-main); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Quicksand', sans-serif; color: var(--text-heading); }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: rgba(111, 133, 67, 0.16); padding: 1px 5px; border-radius: 5px; }
         .hidden { display: none !important; }
         .camo-bg {
             background-color: #2d3722;
@@ -93,185 +50,68 @@
                 radial-gradient(ellipse at 85% 75%, rgba(168, 159, 121, 0.22) 0%, transparent 50%),
                 radial-gradient(ellipse at 50% 50%, rgba(30, 36, 27, 0.6) 0%, transparent 80%);
         }
-
-        /* Loading & Login */
-        #loadingScreen, #loginScreen, #lockOverlay, #authModal {
-            position: fixed; inset: 0; z-index: 50;
-            display: flex; align-items: center; justify-content: center;
-            padding: 16px;
-        }
+        #loadingScreen, #loginScreen, #lockOverlay, #authModal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
         #loadingScreen { flex-direction: column; color: #fff; text-align: center; transition: opacity 0.4s; }
         .loader-ring-wrap { position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
-        .loader-ring {
-            position: absolute; width: 108px; height: 108px; border-radius: 50%;
-            border: 2px solid rgba(250, 204, 21, 0.45);
-            animation: pulse-ring 2.2s infinite ease-in-out;
-        }
-        .loader-icon {
-            width: 78px; height: 78px; border-radius: 20px;
-            background: var(--olive-700); border: 2px solid var(--yellow-400);
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: var(--shadow-lg);
-        }
+        .loader-ring { position: absolute; width: 108px; height: 108px; border-radius: 50%; border: 2px solid rgba(250, 204, 21, 0.45); animation: pulse-ring 2.2s infinite ease-in-out; }
+        .loader-icon { width: 78px; height: 78px; border-radius: 20px; background: var(--olive-700); border: 2px solid var(--yellow-400); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); }
         .progress-track { width: 260px; height: 8px; background: rgba(30,36,27,0.85); border-radius: 99px; overflow: hidden; border: 1px solid rgba(111,133,67,0.45); margin-top: 14px; }
         .progress-fill { height: 100%; background: linear-gradient(90deg, #eab308, #fde047); width: 15%; transition: width 0.3s; border-radius: 99px; }
+        @keyframes pulse-ring { 0% { transform: scale(0.95); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 0.4; } 100% { transform: scale(0.95); opacity: 0.85; } }
 
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); opacity: 0.85; }
-            50% { transform: scale(1.06); opacity: 0.4; }
-            100% { transform: scale(0.95); opacity: 0.85; }
-        }
-
-        .auth-card {
-            width: 100%; max-width: 460px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            padding: 28px;
-            box-shadow: var(--shadow-lg);
-        }
+        .auth-card { width: 100%; max-width: 460px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 28px; box-shadow: var(--shadow-lg); }
         .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
         .auth-tab { background: var(--bg-soft); color: var(--text-main); border: 1px solid var(--border-color); }
         .auth-tab.active { background: var(--olive-700); color: var(--yellow-400); border-color: #eab308; }
+        .otp-box { padding: 12px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--border-color); }
+        .otp-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
         .lock-card { border: 2px solid var(--red-600); }
         .modal-card { border: 2px solid var(--yellow-400); }
         .overlay-dark { background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(6px); }
 
-        /* Header */
-        header {
-            position: sticky; top: 0; z-index: 30;
-            background: rgba(45, 55, 34, 0.96); backdrop-filter: blur(8px);
-            color: #fff; border-bottom: 1px solid var(--olive-700);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-        }
-        .header-inner {
-            max-width: 1280px; margin: 0 auto; padding: 12px 20px;
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-        }
+        header { position: sticky; top: 0; z-index: 30; background: rgba(45, 55, 34, 0.96); backdrop-filter: blur(8px); color: #fff; border-bottom: 1px solid var(--olive-700); }
+        .header-inner { max-width: 1280px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
         .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-logo {
-            width: 40px; height: 40px; border-radius: 12px;
-            background: var(--olive-700); border: 1px solid rgba(250,204,21,0.65);
-            display: flex; align-items: center; justify-content: center;
-        }
+        .brand-logo { width: 40px; height: 40px; border-radius: 12px; background: var(--olive-700); border: 1px solid rgba(250,204,21,0.65); display: flex; align-items: center; justify-content: center; }
         .brand h1 { color: #fff; font-size: 16px; line-height: 1.2; }
         .brand p { color: #cdd7b5; font-size: 11px; }
         nav.top-nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; font-weight: 500; }
-        nav.top-nav a { color: #e6ebd9; text-decoration: none; transition: color 0.2s; }
+        nav.top-nav a { color: #e6ebd9; text-decoration: none; }
         nav.top-nav a:hover { color: var(--yellow-300); }
         .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
 
-        /* Layout & Cards */
         main { max-width: 1280px; width: 100%; margin: 0 auto; padding: 24px 20px 48px; display: flex; flex-direction: column; gap: 28px; }
-        .card {
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: 24px; padding: 22px; box-shadow: var(--shadow-sm);
-        }
-        .sub-card {
-            background: var(--bg-soft); border: 1px solid var(--border-color);
-            border-radius: 16px; padding: 14px;
-        }
-        .banner {
-            border-radius: 24px; padding: 26px; color: #fff;
-            border: 1px solid var(--olive-700); box-shadow: var(--shadow-lg);
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
-        }
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 22px; box-shadow: var(--shadow-sm); }
+        .sub-card { background: var(--bg-soft); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px; }
+        .banner { border-radius: 24px; padding: 26px; color: #fff; border: 1px solid var(--olive-700); box-shadow: var(--shadow-lg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
         .banner h2 { color: #fff; font-size: 26px; margin: 8px 0; }
         .banner p { color: #e6ebd9; font-size: 14px; max-width: 680px; }
-        .banner-badge {
-            background: rgba(30,36,27,0.65); border: 1px solid rgba(111,133,67,0.6);
-            border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; font-size: 12px;
-        }
+        .banner-badge { background: rgba(30,36,27,0.65); border: 1px solid rgba(111,133,67,0.6); border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; font-size: 12px; }
 
-        /* Grids */
         .grid-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
         .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
         .grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
         .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
-        @media (max-width: 960px) {
-            .grid-kpi, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-            .grid-1-2, .grid-2-1, .grid-2, .grid-3 { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 560px) {
-            .grid-kpi, .grid-4 { grid-template-columns: 1fr; }
-            nav.top-nav { display: none; }
-        }
+        @media (max-width: 960px) { .grid-kpi, .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-1-2, .grid-2-1, .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+        @media (max-width: 560px) { .grid-kpi, .grid-4 { grid-template-columns: 1fr; } nav.top-nav { display: none; } }
 
-        /* Cài đặt ứng dụng trên điện thoại */
-        .install-panel { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; border:1px solid var(--border-color); border-radius:18px; background:var(--bg-card); box-shadow:var(--shadow-sm); }
+        .install-panel { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; border:1px solid var(--border-color); border-radius:18px; background:var(--bg-card); }
         .install-actions { display:flex; flex-wrap:wrap; gap:8px; }
         #installHelp { margin-top:10px; padding:12px 14px; border-radius:12px; background:var(--bg-soft); border:1px solid var(--border-color); font-size:13px; }
-        @media (max-width:640px) { .install-panel { align-items:flex-start; } .install-actions, .install-actions button { width:100%; } }
 
-        /* KPI */
         .kpi-label { font-size: 12px; color: var(--text-muted); }
         .kpi-value { font-size: 28px; font-weight: 700; margin: 4px 0; color: var(--text-heading); }
         .kpi-sub { font-size: 11px; color: var(--text-muted); }
 
-        /* Forms & Buttons */
         label.field-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--text-main); }
         input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea {
-            width: 100%;
-            min-height: 44px;
-            padding: 8px 14px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-soft);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 16px;
-            font-weight: 600;
-            line-height: 1.4;
-            outline: none;
-            box-shadow: none;
-            transition: all 0.18s;
-            -webkit-appearance: none;
-            appearance: none;
+            width: 100%; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border-color);
+            background: var(--bg-soft); color: var(--text-main); font-family: inherit; font-size: 15px; font-weight: 600; outline: none;
         }
-        input:hover, select:hover, textarea:hover { filter: brightness(1.03); }
         textarea { min-height: 92px; resize: vertical; }
-        select {
-            padding-right: 36px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23556932' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            background-size: 16px;
-        }
-        html.dark select {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b6c2a3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-        }
-        input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 0.78; }
-        input:focus, select:focus, textarea:focus {
-            background: var(--olive-700);
-            color: var(--yellow-400);
-            border-color: #eab308;
-            box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
-        }
-        input:focus::placeholder, textarea:focus::placeholder { color: rgba(250, 204, 21, 0.65); }
-        select:focus {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23facc15' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-        }
-        button, .btn-label { min-height: 40px; touch-action: manipulation; }
-        @media (max-width: 640px) {
-            main { padding: 14px 12px 40px; gap: 18px; }
-            .card { padding: 16px; border-radius: 18px; }
-            .sub-card { padding: 12px; border-radius: 14px; }
-            .step-tabs { grid-template-columns: repeat(2, 1fr); }
-            .header-inner { padding: 10px 12px; }
-            .header-actions { width: 100%; justify-content: flex-start; }
-            button, .btn-label { min-height: 44px; font-size: 13px; }
-            input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { min-height: 46px; padding: 11px 14px; }
-            #searchInput { max-width: 100% !important; width: 100%; }
-            #appLogDeviceSelect, #appLogPeriodSelect { width: 100% !important; min-width: 0 !important; }
-        }
-        button, .btn-label {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 8px 14px; border-radius: 12px; border: none; cursor: pointer;
-            font-family: inherit; font-size: 12px; font-weight: 600; transition: all 0.18s;
-        }
-        button:hover, .btn-label:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        button, .btn-label { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 12px; border: none; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; }
         .btn-primary { background: var(--olive-700); color: #fff; }
         .btn-emerald { background: var(--emerald-700); color: #fff; }
         .btn-yellow { background: var(--yellow-400); color: #1e241b; font-weight: 700; }
@@ -281,7 +121,6 @@
         .btn-pill { border-radius: 999px; background: rgba(5,150,105,0.22); border: 1px solid rgba(52,211,153,0.5); color: #a7f3d0; }
         .btn-full { width: 100%; padding: 11px 16px; font-size: 13px; }
 
-        /* Badges */
         .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
         .badge-dark { background: rgba(30,36,27,0.85); color: #e6ebd9; border: 1px solid #556932; }
         .badge-amber { background: rgba(245,158,11,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.5); }
@@ -289,44 +128,26 @@
         .badge-red { background: #fee2e2; color: #991b1b; }
         .badge-sky { background: #e0f2fe; color: #075985; }
         .badge-yellow { background: rgba(250,204,21,0.22); color: #fde047; border: 1px solid rgba(250,204,21,0.4); }
-        html.dark .badge-green { background: rgba(5,150,105,0.25); color: #6ee7b7; }
-        html.dark .badge-red { background: rgba(220,38,38,0.25); color: #fca5a5; }
-        html.dark .badge-sky { background: rgba(2,132,199,0.25); color: #7dd3fc; }
 
-        /* Stepper & Signature */
         .step-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
         .step-tab { background: var(--bg-soft); color: var(--text-main); border: 1px solid var(--border-color); }
         .step-tab.active { background: var(--olive-700); color: var(--yellow-400); border-color: #eab308; }
         #sigCanvas { width: 100%; height: 130px; border-radius: 16px; border: 2px dashed var(--border-color); background: #fff; touch-action: none; display: block; }
 
-        /* Tables */
         .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border-color); }
         table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
         thead { background: var(--olive-700); color: #fff; font-size: 11px; text-transform: uppercase; }
         th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); }
-        tbody tr:last-child td { border-bottom: none; }
-
-        /* Device list & Progress */
-        .scroll-box { max-height: 500px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
-        .scroll-sm { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+        .scroll-box { max-height: 500px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .scroll-sm { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
         .bar-bg { width: 100%; height: 8px; border-radius: 99px; background: var(--border-color); overflow: hidden; margin-top: 4px; }
-        .bar-fill { height: 100%; border-radius: 99px; transition: width 0.4s; }
+        .bar-fill { height: 100%; border-radius: 99px; }
         .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-        .dot-online { background: #10b981; }
-        .dot-offline { background: #94a3b8; }
-        .app-chip { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); }
+        .dot-online { background: #10b981; } .dot-offline { background: #94a3b8; }
+        .app-chip { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; background: var(--bg-card); border: 1px solid var(--border-color); }
 
-        /* Toast & Footer */
-        #toast {
-            position: fixed; bottom: 20px; right: 20px; z-index: 60;
-            background: var(--olive-800); color: #fff; padding: 12px 18px;
-            border-radius: 16px; border: 1px solid rgba(250,204,21,0.45);
-            box-shadow: var(--shadow-lg); font-size: 13px;
-        }
-        footer {
-            background: var(--olive-900); color: #cdd7b5; font-size: 12px;
-            text-align: center; padding: 16px 20px; border-top: 1px solid var(--olive-800);
-        }
+        #toast { position: fixed; bottom: 20px; right: 20px; z-index: 60; background: var(--olive-800); color: #fff; padding: 12px 18px; border-radius: 16px; border: 1px solid rgba(250,204,21,0.45); font-size: 13px; }
+        footer { background: var(--olive-900); color: #cdd7b5; font-size: 12px; text-align: center; padding: 16px 20px; }
 
         .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
         .row-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -340,41 +161,27 @@
         @media print {
             #loadingScreen, #loginScreen, #lockOverlay, #authModal, header, footer, .no-print { display: none !important; }
             #mainApp { display: block !important; }
-            body { background: #fff !important; color: #000 !important; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ==================== 1. LOADING SCREEN ==================== -->
     <div id="loadingScreen" class="camo-bg">
         <div class="loader-ring-wrap">
             <div class="loader-ring"></div>
-            <div class="loader-icon">
-                <svg width="42" height="42" viewBox="0 0 24 24" fill="#facc15">
-                    <path d="M12 2L14.8 8.8L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.8L12 2Z"/>
-                </svg>
-            </div>
+            <div class="loader-icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="#facc15"><path d="M12 2L14.8 8.8L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.8L12 2Z"/></svg></div>
         </div>
         <h2 style="color:#fde047; font-size:20px;">Hệ Thống Giám Sát Thiết Bị</h2>
         <p id="loadingText" class="text-sm" style="color:#e6ebd9; margin-top:4px;">Đang khởi tạo dữ liệu bảo mật đơn vị...</p>
         <div class="progress-track"><div id="loadingBar" class="progress-fill"></div></div>
     </div>
 
-    <!-- ==================== 2. LOGIN & REGISTER SCREEN (ẨN ADMIN) ==================== -->
     <div id="loginScreen" class="hidden camo-bg">
         <div class="auth-card">
             <div style="text-align:center; margin-bottom:18px;">
-                <div class="loader-icon" style="width:62px; height:62px; margin:0 auto 12px;">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/>
-                    </svg>
-                </div>
                 <h1 style="font-size:22px;">Cổng Đăng Nhập &amp; Đăng Ký Thiết Bị</h1>
-                <p class="text-xs text-muted mt-1">Đăng ký tài khoản cho máy mới hoặc đăng nhập hệ thống</p>
+                <p class="text-xs text-muted mt-1">User không cần SĐT • Admin yêu cầu xác thực SĐT + OTP</p>
             </div>
-
             <div class="auth-tabs">
                 <button type="button" id="tabAuthLogin" class="auth-tab active" onclick="switchAuthMode('login')">Đăng nhập</button>
                 <button type="button" id="tabAuthRegister" class="auth-tab" onclick="switchAuthMode('register')">Đăng ký máy mới</button>
@@ -383,29 +190,29 @@
             <form id="loginForm" class="stack">
                 <div>
                     <label class="field-label">Tên tài khoản</label>
-                    <input type="text" id="loginUser" required autocomplete="username" placeholder="Nhập tên tài khoản...">
+                    <input type="text" id="loginUser" required autocomplete="username" placeholder="Nhập tên tài khoản..." oninput="syncLoginAdminPhoneVisibility()">
                 </div>
                 <div>
                     <label class="field-label">Mật khẩu</label>
                     <input type="password" id="loginPass" required autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <div id="loginAdminPhoneBox" class="otp-box stack hidden">
+                    <div class="text-xs font-bold text-amber">Xác thực 2 lớp bằng số điện thoại (Bắt buộc cho Admin)</div>
+                    <div class="otp-row">
+                        <input type="tel" id="loginAdminPhone" placeholder="+849xxxxxxxx hoặc 09xxxxxxxx">
+                        <button type="button" class="btn-yellow" onclick="sendOtp('login')">Gửi OTP</button>
+                    </div>
+                    <input type="text" id="loginAdminOtp" inputmode="numeric" maxlength="6" placeholder="Nhập mã OTP (6 số)...">
+                    <div id="loginOtpHint" class="text-xs text-muted"></div>
                 </div>
                 <div id="loginError" class="hidden badge badge-red" style="border-radius:10px; padding:8px 12px;"></div>
                 <button type="submit" class="btn-primary btn-full">Vào Hệ Thống →</button>
             </form>
 
             <form id="registerAccountForm" class="stack hidden">
-                <div>
-                    <label class="field-label">Tên tài khoản mới</label>
-                    <input type="text" id="regAccUser" required placeholder="VD: nguyenvana">
-                </div>
-                <div>
-                    <label class="field-label">Họ và tên / Cấp bậc</label>
-                    <input type="text" id="regAccFullName" required placeholder="VD: Binh nhất Nguyễn Văn A">
-                </div>
-                <div>
-                    <label class="field-label">Mật khẩu (tối thiểu 4 ký tự)</label>
-                    <input type="password" id="regAccPass" required minlength="4" placeholder="••••••••">
-                </div>
+                <div><label class="field-label">Tên tài khoản mới (User)</label><input type="text" id="regAccUser" required placeholder="VD: nguyenvana"></div>
+                <div><label class="field-label">Họ và tên / Cấp bậc</label><input type="text" id="regAccFullName" required placeholder="VD: Binh nhất Nguyễn Văn A"></div>
+                <div><label class="field-label">Mật khẩu (tối thiểu 4 ký tự)</label><input type="password" id="regAccPass" required minlength="4" placeholder="••••••••"></div>
                 <div id="regAccError" class="hidden badge badge-red" style="border-radius:10px; padding:8px 12px;"></div>
                 <button type="submit" class="btn-emerald btn-full">Đăng Ký Tài Khoản User &amp; Vào Hệ Thống</button>
             </form>
@@ -417,22 +224,13 @@
         </div>
     </div>
 
-    <!-- ==================== 3. MAIN APPLICATION ==================== -->
     <div id="mainApp" class="hidden">
         <header>
             <div class="header-inner">
                 <div class="brand">
-                    <div class="brand-logo">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#facc15">
-                            <path d="M12 2L14.8 8.8L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.8L12 2Z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1>Trung Tâm Giám Sát Thiết Bị</h1>
-                        <p>Quản lý thời gian thực &amp; ứng dụng đã dùng</p>
-                    </div>
+                    <div class="brand-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#facc15"><path d="M12 2L14.8 8.8L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.8L12 2Z"/></svg></div>
+                    <div><h1>Trung Tâm Giám Sát Thiết Bị</h1><p>Quản lý thời gian thực &amp; ứng dụng đã dùng</p></div>
                 </div>
-
                 <nav class="top-nav">
                     <a href="#tong-quan">Tổng quan</a>
                     <a href="#phieu-dang-ky">Phiếu đăng ký</a>
@@ -441,50 +239,40 @@
                     <a href="#an-ninh-mang">Chặn trang web cờ bạc</a>
                     <a href="#bao-cao">Xuất / Nhập</a>
                 </nav>
-
                 <div class="header-actions">
                     <span id="devIdBadge" class="badge badge-dark">Máy: —</span>
                     <span id="timerBadge" class="badge badge-amber">Còn lại: —</span>
+                    <span id="cfBadge" class="badge badge-dark">CF WAF: Sẵn sàng</span>
                     <span id="roleBadge" class="badge badge-dark">User</span>
                     <button type="button" onclick="openAuthModal()" class="btn-yellow">Xác thực / Khóa máy</button>
                     <button type="button" onclick="toggleRealtimeSim()" id="simBtn" class="btn-pill">● Đang nhận tín hiệu</button>
-                    <button type="button" onclick="toggleDarkMode()" title="Đổi Sáng/Tối" class="btn-soft">◐</button>
+                    <button type="button" onclick="toggleDarkMode()" class="btn-soft">◐</button>
                     <button type="button" onclick="logout()" class="btn-red">Đăng xuất</button>
                 </div>
             </div>
         </header>
 
         <main>
-            <!-- Banner & KPI -->
             <section id="tong-quan" class="stack">
                 <div class="banner camo-bg">
                     <div>
                         <span class="badge badge-yellow">Kỷ luật • An toàn • Chủ động</span>
                         <h2>Giám Sát Sử Dụng Điện Thoại Đơn Vị</h2>
-                        <p>
-                            Đăng ký phiếu sử dụng điện thoại có chữ ký điện tử &amp; mã QR, theo dõi thời gian thực theo từng máy, tự động khóa khi hết giờ chờ Admin mở khóa, theo dõi chi tiết ứng dụng đã sử dụng trên máy được đăng ký và chặn trang web cờ bạc, cá độ.
-                        </p>
+                        <p>Đăng ký phiếu có chữ ký &amp; QR, gắn liên kết hồ sơ/điểm ở Bước 1, khóa máy khi hết giờ chờ Admin xác thực SĐT + OTP, bảo vệ bằng Cloudflare WAF.</p>
                     </div>
                     <div class="banner-badge">
-                        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
-                            <path d="M32 6L52 14V30C52 44.5 43.5 55.5 32 59C20.5 55.5 12 44.5 12 30V14L32 6Z" fill="#3D4A2E" stroke="#FACC15" stroke-width="2.5"/>
-                            <path d="M32 18L35.5 26.5L44.5 27.2L37.6 33.1L39.7 42L32 37.2L24.3 42L26.4 33.1L19.5 27.2L28.5 26.5L32 18Z" fill="#FACC15"/>
-                        </svg>
                         <div>
                             <div style="color:#cdd7b5;">Hỗ trợ đồng bộ App:</div>
-                            <div class="row-gap mt-1">
-                                <span class="badge badge-green">Android APK</span>
-                                <span class="badge badge-sky">iPhone iOS</span>
-                            </div>
-                            <div style="color:#fde047; margin-top:4px;">Bảo vệ DNS: Đang bật</div>
+                            <div class="row-gap mt-1"><span class="badge badge-green">Android APK</span><span class="badge badge-sky">iPhone iOS</span></div>
+                            <div id="cfBannerStatus" style="color:#fde047; margin-top:4px;">Cloudflare WAF: Đang kiểm tra</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="install-panel no-print">
                     <div style="flex:1; min-width:220px;">
-                        <strong style="color:var(--text-heading);">Cài ứng dụng lên điện thoại</strong>
-                        <p class="text-xs text-muted">Dùng như ứng dụng trên màn hình chính Android hoặc iPhone, không cần tải từ cửa hàng ứng dụng.</p>
+                        <strong>Cài ứng dụng lên điện thoại</strong>
+                        <p class="text-xs text-muted">Thêm vào màn hình chính Android hoặc iPhone.</p>
                     </div>
                     <div class="install-actions">
                         <button type="button" id="installAndroidBtn" class="btn-emerald">⬇ Cài trên Android</button>
@@ -494,37 +282,17 @@
                 </div>
 
                 <div class="grid-kpi">
-                    <div class="card">
-                        <div class="kpi-label">Tổng thiết bị đăng ký</div>
-                        <div id="statTotal" class="kpi-value">0</div>
-                        <div class="kpi-sub text-green">Đã xác thực mã định danh</div>
-                    </div>
-                    <div class="card">
-                        <div class="kpi-label">Đang trực tuyến (Online)</div>
-                        <div id="statOnline" class="kpi-value text-green">0</div>
-                        <div class="kpi-sub">Báo cáo thời gian thực</div>
-                    </div>
-                    <div class="card">
-                        <div class="kpi-label">Vượt quá thời gian quy định</div>
-                        <div id="statOvertime" class="kpi-value text-amber">0</div>
-                        <div class="kpi-sub">Cần nhắc nhở thu hồi</div>
-                    </div>
-                    <div class="card">
-                        <div class="kpi-label">Tên miền cờ bạc đã khóa</div>
-                        <div id="statBlocked" class="kpi-value text-red">0</div>
-                        <div class="kpi-sub">Quét tự động qua lưu lượng</div>
-                    </div>
+                    <div class="card"><div class="kpi-label">Tổng thiết bị đăng ký</div><div id="statTotal" class="kpi-value">0</div></div>
+                    <div class="card"><div class="kpi-label">Đang trực tuyến</div><div id="statOnline" class="kpi-value text-green">0</div></div>
+                    <div class="card"><div class="kpi-label">Vượt định mức</div><div id="statOvertime" class="kpi-value text-amber">0</div></div>
+                    <div class="card"><div class="kpi-label">Tên miền cờ bạc đã khóa</div><div id="statBlocked" class="kpi-value text-red">0</div></div>
                 </div>
             </section>
 
-            <!-- Phiếu đăng ký 4 bước -->
             <section id="phieu-dang-ky" class="grid-2-1">
                 <div class="card">
                     <div class="row-between mb-3">
-                        <div>
-                            <h3>Phiếu Đăng Ký Sử Dụng Điện Thoại (4 Bước)</h3>
-                            <p class="text-xs text-muted">Ký xác nhận, sinh mã QR bàn giao &amp; kích hoạt bộ đếm giờ cho máy hiện tại</p>
-                        </div>
+                        <div><h3>Phiếu Đăng Ký Sử Dụng Điện Thoại (4 Bước)</h3><p class="text-xs text-muted">Ký xác nhận, sinh mã QR bàn giao &amp; kích hoạt bộ đếm giờ</p></div>
                         <button type="button" onclick="window.print()" class="btn-soft no-print">In phiếu</button>
                     </div>
 
@@ -535,56 +303,33 @@
                         <button type="button" class="step-tab" data-step="4">4. Hoàn tất</button>
                     </div>
 
+                    <!-- BƯỚC 1: ĐÃ CÓ Ô NHẬP LINK HỒ SƠ / ĐIỂM -->
                     <div id="regStep1" class="reg-pane grid-2">
-                        <div>
-                            <label class="field-label">Họ và tên / Cấp bậc</label>
-                            <input id="slipName" placeholder="VD: Nguyễn Văn A">
-                        </div>
-                        <div>
-                            <label class="field-label">Đơn vị / Trung đội / Bộ phận</label>
-                            <input id="slipUnit" placeholder="VD: Trung đội 1 - Đại đội 2">
-                        </div>
-                        <div>
-                            <label class="field-label">Số điện thoại cá nhân</label>
-                            <input id="slipPhone" placeholder="09xxxxxxxx">
-                        </div>
-                        <div>
-                            <label class="field-label">Mục đích sử dụng</label>
-                            <input id="slipPurpose" placeholder="Liên lạc gia đình / Học tập">
+                        <div><label class="field-label">Họ và tên / Cấp bậc</label><input id="slipName" placeholder="VD: Nguyễn Văn A"></div>
+                        <div><label class="field-label">Đơn vị / Trung đội / Bộ phận</label><input id="slipUnit" placeholder="VD: Trung đội 1 - Đại đội 2"></div>
+                        <div><label class="field-label">Số điện thoại cá nhân</label><input id="slipPhone" placeholder="09xxxxxxxx"></div>
+                        <div><label class="field-label">Mục đích sử dụng</label><input id="slipPurpose" placeholder="Liên lạc gia đình / Học tập"></div>
+                        <div style="grid-column: 1 / -1;">
+                            <label class="field-label">Liên kết hồ sơ / Điểm học tập (tùy chọn)</label>
+                            <input type="url" id="slipProfileUrl" placeholder="VD: https://nd17775-cloud.github.io/diem-hoc-tap-pbtl/">
                         </div>
                     </div>
 
                     <div id="regStep2" class="reg-pane hidden grid-2">
-                        <div>
-                            <label class="field-label">Dòng máy điện thoại</label>
-                            <input id="slipModel" placeholder="VD: Samsung A55 / iPhone 13">
-                        </div>
-                        <div>
-                            <label class="field-label">Mã máy / Số serial / IMEI</label>
-                            <input id="slipImei" placeholder="VD: IMEI-8841">
-                        </div>
-                        <div>
-                            <label class="field-label">Thời gian cho phép (phút)</label>
-                            <input id="slipQuota" type="number" min="1" max="1440" value="30">
-                        </div>
-                        <div>
-                            <label class="field-label">Hành động khi hết giờ</label>
-                            <select id="slipLockMode"><option value="lock">Tự động khóa máy chờ Admin</option></select>
-                        </div>
-                        <div style="grid-column: 1 / -1;">
-                            <label class="field-label">Ghi chú thêm</label>
-                            <textarea id="slipNote" rows="2" placeholder="Tình trạng pin, phụ kiện kèm theo..."></textarea>
-                        </div>
+                        <div><label class="field-label">Dòng máy điện thoại</label><input id="slipModel" placeholder="VD: Samsung A55 / iPhone 13"></div>
+                        <div><label class="field-label">Mã máy / Số serial / IMEI</label><input id="slipImei" placeholder="VD: IMEI-8841"></div>
+                        <div><label class="field-label">Thời gian cho phép (phút)</label><input id="slipQuota" type="number" min="1" max="1440" value="30"></div>
+                        <div><label class="field-label">Hành động khi hết giờ</label><select id="slipLockMode"><option value="lock">Tự động khóa máy chờ Admin</option></select></div>
+                        <div style="grid-column: 1 / -1;"><label class="field-label">Ghi chú thêm</label><textarea id="slipNote" rows="2"></textarea></div>
                     </div>
 
                     <div id="regStep3" class="reg-pane hidden stack">
-                        <p class="text-xs text-muted">Ký tên bằng chuột hoặc ngón tay vào khung dưới đây. Quá thời gian đăng ký, máy sẽ tự động khóa đến khi Admin mở khóa.</p>
+                        <p class="text-xs text-muted">Ký tên vào khung dưới đây.</p>
                         <canvas id="sigCanvas" width="640" height="130"></canvas>
                         <div><button type="button" id="clearSigBtn" class="btn-soft">Xóa chữ ký</button></div>
                     </div>
 
                     <div id="regStep4" class="reg-pane hidden stack">
-                        <p class="text-xs text-muted">Kiểm tra lại thông tin và bấm <strong>Lưu &amp; Bắt đầu đếm giờ</strong> để kích hoạt phiếu cho máy này.</p>
                         <div id="slipFinalSummary" class="sub-card text-xs"></div>
                     </div>
 
@@ -604,341 +349,166 @@
                 </div>
             </section>
 
-            <!-- Bảng quản lý nhiều máy & tài khoản (Admin) -->
             <section id="adminDeviceSection" class="card stack hidden">
                 <div class="row-between">
-                    <div>
-                        <h3>Quản Lý Danh Sách Máy &amp; Tài Khoản (Admin)</h3>
-                        <p class="text-xs text-muted">Chỉ 1 máy đã đăng nhập admin được giữ quyền admin; các máy khác mặc định là user. Admin có thể kiểm soát cả tài khoản admin.</p>
-                    </div>
+                    <div><h3>Quản Lý Danh Sách Máy &amp; Tài Khoản (Admin)</h3></div>
                     <div class="row-gap">
                         <span id="adminOwnerBadge" class="badge badge-dark">Máy admin: Chưa khóa</span>
                         <span id="adminAuthStatusTag" class="badge badge-amber" style="color:var(--amber-600);">Chưa xác thực Admin</span>
                     </div>
                 </div>
-
                 <div class="grid-4">
-                    <div>
-                        <label class="field-label">Máy đang chọn (device_id)</label>
-                        <select id="admTargetDevId"></select>
-                    </div>
-                    <div>
-                        <label class="field-label">Gia hạn khi mở khóa (phút)</label>
-                        <input id="admExtendMin" type="number" min="1" max="1440" value="15">
-                    </div>
-                    <div>
-                        <label class="field-label">Đặt giới hạn mới (phút)</label>
-                        <input id="admSetQuotaMin" type="number" min="1" max="1440" value="30">
-                    </div>
+                    <div><label class="field-label">Máy đang chọn</label><select id="admTargetDevId"></select></div>
+                    <div><label class="field-label">Gia hạn (phút)</label><input id="admExtendMin" type="number" min="1" max="1440" value="15"></div>
+                    <div><label class="field-label">Giới hạn mới (phút)</label><input id="admSetQuotaMin" type="number" min="1" max="1440" value="30"></div>
                     <div class="row-gap" style="align-items:flex-end;">
                         <button type="button" id="admUnlockBtn" class="btn-emerald">Mở khóa</button>
                         <button type="button" id="admSetQuotaBtn" class="btn-primary">Đặt phút</button>
                         <button type="button" id="admLockBtn" class="btn-red">Khóa</button>
                     </div>
                 </div>
+                <div class="table-wrap"><table><thead><tr><th>device_id</th><th>Máy / Người dùng</th><th>Đã dùng / Giới hạn</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="adminDevicesBody"></tbody></table></div>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>device_id</th>
-                                <th>Máy / Người dùng</th>
-                                <th>Đã dùng / Giới hạn</th>
-                                <th>Trạng thái</th>
-                                <th>Thao tác</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminDevicesBody"></tbody>
-                    </table>
-                </div>
-
-                <!-- Kiểm soát tài khoản (bao gồm tài khoản admin) -->
                 <div class="sub-card stack">
                     <div class="row-between">
-                        <div>
-                            <h4>Kiểm Soát Tài Khoản (Admin &amp; User)</h4>
-                            <p class="text-xs text-muted">Cấp tài khoản cho máy khác, chuyển quyền admin/user, khóa hoặc xóa tài khoản admin.</p>
+                        <div><h4>Tường Lửa Cloudflare (WAF / Edge Firewall)</h4></div>
+                        <div class="row-gap">
+                            <span id="cfRayBadge" class="badge badge-dark">Ray: —</span>
+                            <button type="button" onclick="checkCloudflareTrace()" class="btn-soft">Kiểm tra Trace</button>
+                            <button type="button" onclick="syncBlockedToCloudflare()" class="btn-primary">Đẩy danh sách chặn</button>
                         </div>
-                        <button type="button" onclick="transferAdminDeviceToCurrent()" class="btn-soft">Gán máy hiện tại làm máy admin</button>
                     </div>
-
-                    <form id="adminCreateAccForm" class="grid-4">
-                        <div>
-                            <label class="field-label">Tên tài khoản</label>
-                            <input id="admNewAccUser" required placeholder="VD: admin_phu hoặc user02">
-                        </div>
-                        <div>
-                            <label class="field-label">Họ tên / Ghi chú</label>
-                            <input id="admNewAccName" required placeholder="VD: Cán bộ trực">
-                        </div>
-                        <div>
-                            <label class="field-label">Vai trò</label>
-                            <select id="admNewAccRole">
-                                <option value="user">user</option>
-                                <option value="admin">admin</option>
-                            </select>
-                        </div>
-                        <div class="row-gap" style="align-items:flex-end;">
-                            <input id="admNewAccPass" type="password" required minlength="4" placeholder="Mật khẩu" style="flex:1;">
-                            <button type="submit" class="btn-primary">Tạo TK</button>
-                        </div>
-                    </form>
-
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Tài khoản</th>
-                                    <th>Họ tên</th>
-                                    <th>Vai trò</th>
-                                    <th>Máy gắn kết</th>
-                                    <th>Trạng thái</th>
-                                    <th>Kiểm soát</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminAccountsBody"></tbody>
-                        </table>
+                    <div class="grid-3" style="gap:10px;">
+                        <div><label class="field-label">Chế độ</label><select id="cfModeSelect" onchange="saveCloudflareConfig()"><option value="block_strict">Chặn nghiêm ngặt</option><option value="managed_challenge">Challenge</option><option value="monitor">Giám sát</option></select></div>
+                        <div><label class="field-label">Worker Sync URL</label><input id="cfWorkerUrl" placeholder="https://.../sync-waf" onchange="saveCloudflareConfig()"></div>
+                        <div><label class="field-label">SĐT Admin nhận OTP</label><input id="cfAdminPhone" placeholder="+849xxxxxxxx" onchange="saveCloudflareConfig()"></div>
                     </div>
+                    <div id="cfTraceInfo" class="text-xs text-muted"></div>
                 </div>
 
+                <div class="sub-card stack">
+                    <div class="row-between">
+                        <h4>Kiểm Soát Tài Khoản</h4>
+                        <button type="button" onclick="transferAdminDeviceToCurrent()" class="btn-soft">Gán máy hiện tại làm máy admin</button>
+                    </div>
+                    <form id="adminCreateAccForm" class="grid-4">
+                        <div><label class="field-label">Tên TK</label><input id="admNewAccUser" required></div>
+                        <div><label class="field-label">Họ tên</label><input id="admNewAccName" required></div>
+                        <div><label class="field-label">Vai trò</label><select id="admNewAccRole"><option value="user">user</option><option value="admin">admin</option></select></div>
+                        <div class="row-gap" style="align-items:flex-end;"><input id="admNewAccPass" type="password" required minlength="4" placeholder="Mật khẩu" style="flex:1;"><button type="submit" class="btn-primary">Tạo TK</button></div>
+                    </form>
+                    <div class="table-wrap"><table><thead><tr><th>Tài khoản</th><th>Họ tên</th><th>Vai trò</th><th>SĐT OTP</th><th>Máy</th><th>Trạng thái</th><th>Kiểm soát</th></tr></thead><tbody id="adminAccountsBody"></tbody></table></div>
+                </div>
                 <div id="adminMsg" class="text-xs font-bold"></div>
             </section>
 
-            <!-- Đăng ký thiết bị mới & Danh sách theo dõi -->
             <section id="danh-sach" class="grid-1-2">
                 <div class="card" style="height:fit-content;">
-                    <h3 class="mb-1">Đăng Ký Thiết Bị Mới</h3>
-                    <p class="text-xs text-muted mb-3">Cấp mã kết nối cho ứng dụng trên điện thoại quân nhân</p>
+                    <h3 class="mb-3">Đăng Ký Thiết Bị Mới</h3>
                     <form id="registerForm" class="stack">
-                        <div>
-                            <label class="field-label">Họ và tên / Cấp bậc</label>
-                            <input type="text" id="regName" required placeholder="VD: Trung úy Nguyễn Văn An">
-                        </div>
-                        <div>
-                            <label class="field-label">Đơn vị (Trung đội / Đại đội)</label>
-                            <input type="text" id="regUnit" required placeholder="VD: Đại đội 2 - Tiểu đoàn 1">
-                        </div>
+                        <div><label class="field-label">Họ tên</label><input type="text" id="regName" required></div>
+                        <div><label class="field-label">Đơn vị</label><input type="text" id="regUnit" required></div>
                         <div class="grid-2" style="gap:10px;">
-                            <div>
-                                <label class="field-label">Hệ điều hành</label>
-                                <select id="regOS">
-                                    <option value="Android">Android</option>
-                                    <option value="iPhone">iPhone (iOS)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="field-label">Định mức (phút)</label>
-                                <input type="number" id="regLimit" value="60" min="15" max="480" required>
-                            </div>
+                            <div><label class="field-label">HĐH</label><select id="regOS"><option value="Android">Android</option><option value="iPhone">iPhone</option></select></div>
+                            <div><label class="field-label">Định mức (phút)</label><input type="number" id="regLimit" value="60" min="15" max="480" required></div>
                         </div>
-                        <div>
-                            <label class="field-label">Tên máy / Số điện thoại</label>
-                            <input type="text" id="regDevice" required placeholder="VD: Samsung A54 - 0987xxx321">
-                        </div>
-                        <button type="submit" class="btn-primary btn-full">+ Thêm Vào Danh Sách Giám Sát</button>
+                        <div><label class="field-label">Tên máy</label><input type="text" id="regDevice" required></div>
+                        <button type="submit" class="btn-primary btn-full">+ Thêm Vào Danh Sách</button>
                     </form>
                 </div>
-
                 <div class="card">
-                    <div class="row-between mb-3">
-                        <div>
-                            <h3>Thời Gian Sử Dụng &amp; Ứng Dụng Truy Cập</h3>
-                            <p class="text-xs text-muted">Hiển thị tổng quan ứng dụng đang mở mà không xâm phạm nội dung tin nhắn riêng tư</p>
-                        </div>
-                        <input type="text" id="searchInput" oninput="renderDevices()" placeholder="Tìm tên, đơn vị..." style="max-width:220px;">
-                    </div>
+                    <div class="row-between mb-3"><h3>Danh Sách Giám Sát</h3><input type="text" id="searchInput" oninput="renderDevices()" placeholder="Tìm..." style="max-width:220px;"></div>
                     <div id="deviceList" class="scroll-box"></div>
                 </div>
             </section>
 
-            <!-- ==================== THEO DÕI ỨNG DỤNG ĐÃ SỬ DỤNG TRÊN MÁY ĐĂNG KÝ ==================== -->
             <section id="ung-dung-da-dung" class="card stack">
                 <div class="row-between">
-                    <div>
-                        <h3>Theo Dõi Ứng Dụng Đã Sử Dụng Trên Máy Được Đăng Ký</h3>
-                        <p class="text-xs text-muted">
-                            Ghi nhận, tổng hợp thời lượng, số lần mở và thời điểm dùng ứng dụng theo từng máy đăng ký (hỗ trợ đồng bộ Supabase bảng <code>app_usage_logs</code> &amp; lưu cục bộ)
-                        </p>
-                    </div>
+                    <h3>Ứng Dụng Đã Sử Dụng</h3>
                     <div class="row-gap">
-                        <select id="appLogDeviceSelect" onchange="renderUsedAppsSection()" style="width:auto; min-width:200px;">
-                            <option value="ALL">Tất cả máy đã đăng ký</option>
-                        </select>
-                        <select id="appLogPeriodSelect" onchange="renderUsedAppsSection()" style="width:auto;">
-                            <option value="ALL">Toàn bộ lịch sử</option>
-                            <option value="TODAY">Hôm nay</option>
-                            <option value="7D">7 ngày qua</option>
-                        </select>
+                        <select id="appLogDeviceSelect" onchange="renderUsedAppsSection()" style="width:auto;"></select>
+                        <select id="appLogPeriodSelect" onchange="renderUsedAppsSection()" style="width:auto;"><option value="ALL">Tất cả</option><option value="TODAY">Hôm nay</option><option value="7D">7 ngày</option></select>
                         <button type="button" onclick="syncUsedAppsFromRemote()" class="btn-soft">Đồng bộ Log</button>
                     </div>
                 </div>
-
                 <div class="grid-1-2">
                     <form id="appUsageLogForm" class="sub-card stack" style="height:fit-content;">
-                        <h4>Ghi Nhận Phiên Dùng Ứng Dụng</h4>
-                        <div>
-                            <label class="field-label">Máy đã đăng ký</label>
-                            <select id="logDeviceSelect" required></select>
-                        </div>
-                        <div>
-                            <label class="field-label">Tên ứng dụng</label>
-                            <input type="text" id="logAppName" required list="commonAppsList" placeholder="VD: Zalo, YouTube, TikTok...">
-                            <datalist id="commonAppsList">
-                                <option value="Zalo">
-                                <option value="YouTube">
-                                <option value="Báo Quân Đội">
-                                <option value="TikTok">
-                                <option value="Facebook">
-                                <option value="Chrome">
-                            </datalist>
-                        </div>
+                        <div><label class="field-label">Máy</label><select id="logDeviceSelect" required></select></div>
+                        <div><label class="field-label">Tên app</label><input type="text" id="logAppName" required></div>
                         <div class="grid-2" style="gap:10px;">
-                            <div>
-                                <label class="field-label">Thời lượng (phút)</label>
-                                <input type="number" id="logDurationMin" min="1" max="1440" value="10" required>
-                            </div>
-                            <div>
-                                <label class="field-label">Nhóm ứng dụng</label>
-                                <select id="logCategory">
-                                    <option value="Liên lạc">Liên lạc</option>
-                                    <option value="Tin tức / Học tập">Tin tức / Học tập</option>
-                                    <option value="Mạng xã hội">Mạng xã hội</option>
-                                    <option value="Giải trí">Giải trí</option>
-                                    <option value="Khác">Khác</option>
-                                </select>
-                            </div>
+                            <div><label class="field-label">Phút</label><input type="number" id="logDurationMin" min="1" max="1440" value="10" required></div>
+                            <div><label class="field-label">Nhóm</label><select id="logCategory"><option value="Liên lạc">Liên lạc</option><option value="Giải trí">Giải trí</option><option value="Khác">Khác</option></select></div>
                         </div>
-                        <div>
-                            <label class="field-label">Package / Bundle ID (tùy chọn)</label>
-                            <input type="text" id="logPackageId" placeholder="VD: com.zing.zalo">
-                        </div>
-                        <button type="submit" class="btn-primary btn-full">+ Ghi Nhận Lượt Dùng App</button>
+                        <div><label class="field-label">Package ID</label><input type="text" id="logPackageId"></div>
+                        <button type="submit" class="btn-primary btn-full">+ Ghi Nhận</button>
                     </form>
-
                     <div class="stack">
                         <div class="grid-3" style="gap:12px; text-align:center;">
-                            <div class="sub-card">
-                                <div class="kpi-label">Số ứng dụng đã dùng</div>
-                                <div id="appSummaryCount" style="font-size:20px; font-weight:700;">0</div>
-                            </div>
-                            <div class="sub-card">
-                                <div class="kpi-label">Tổng thời gian dùng app</div>
-                                <div id="appSummaryMinutes" class="text-green" style="font-size:20px; font-weight:700;">0p</div>
-                            </div>
-                            <div class="sub-card">
-                                <div class="kpi-label">Tổng lượt mở</div>
-                                <div id="appSummaryOpens" style="font-size:20px; font-weight:700;">0</div>
-                            </div>
+                            <div class="sub-card"><div class="kpi-label">Số app</div><div id="appSummaryCount" class="font-bold">0</div></div>
+                            <div class="sub-card"><div class="kpi-label">Tổng phút</div><div id="appSummaryMinutes" class="font-bold text-green">0p</div></div>
+                            <div class="sub-card"><div class="kpi-label">Lượt mở</div><div id="appSummaryOpens" class="font-bold">0</div></div>
                         </div>
-
-                        <div class="table-wrap">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Ứng dụng</th>
-                                        <th>Nhóm</th>
-                                        <th>Lượt mở</th>
-                                        <th>Tổng thời gian</th>
-                                        <th>Dùng gần nhất</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="usedAppsSummaryBody"></tbody>
-                            </table>
-                        </div>
-
-                        <div>
-                            <div class="text-xs font-bold mb-2">Nhật ký phiên sử dụng gần đây</div>
-                            <div id="usedAppsHistoryList" class="scroll-sm"></div>
-                        </div>
+                        <div class="table-wrap"><table><thead><tr><th>App</th><th>Nhóm</th><th>Lượt</th><th>Thời gian</th><th>Gần nhất</th></tr></thead><tbody id="usedAppsSummaryBody"></tbody></table></div>
+                        <div id="usedAppsHistoryList" class="scroll-sm"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- Quét & Khóa trang web cờ bạc, cá độ -->
             <section id="an-ninh-mang" class="card">
-                <div class="row-between mb-3">
-                    <div>
-                        <h3>Quét &amp; Chặn Trang Web Cờ Bạc, Cá Độ Trực Tuyến</h3>
-                        <p class="text-xs text-muted">Phân tích lưu lượng truy cập mạng từ ứng dụng trên thiết bị để phát hiện và khóa ngay các tên miền vi phạm</p>
-                    </div>
-                    <span class="badge badge-red">Bộ lọc từ khóa: Cá độ, Tài xỉu, Lô đề, Nổ hũ, Casino</span>
-                </div>
-
+                <div class="row-between mb-3"><h3>Chặn Trang Web Cờ Bạc, Cá Độ</h3><span class="badge badge-red">WAF + DNS</span></div>
                 <div class="grid-2">
                     <div class="stack">
-                        <div>
-                            <label class="field-label">Nhập tên miền hoặc nhật ký truy cập mạng cần quét (mỗi dòng 1 địa chỉ):</label>
-                            <textarea id="urlScanInput" rows="4" placeholder="Ví dụ:&#10;https://vnexpress.net&#10;https://tai-xiu-88club.bet&#10;https://keonhacai-cado.vip&#10;https://zalo.me"></textarea>
-                        </div>
+                        <textarea id="urlScanInput" rows="4" placeholder="https://tai-xiu-88club.bet"></textarea>
                         <div class="row-gap">
-                            <button type="button" onclick="scanAndBlockUrls()" class="btn-red">Quét &amp; Khóa Trang Vi Phạm</button>
-                            <button type="button" onclick="fillSampleUrls()" class="btn-soft">Nạp nhật ký mẫu để thử</button>
+                            <button type="button" onclick="scanAndBlockUrls()" class="btn-red">Quét &amp; Khóa</button>
+                            <button type="button" onclick="fillSampleUrls()" class="btn-soft">Nạp mẫu</button>
                         </div>
                         <div id="scanResultBox" class="hidden sub-card text-xs"></div>
                     </div>
-
                     <div class="sub-card">
-                        <div class="row-between mb-2">
-                            <span class="text-sm font-bold">Danh Sách Tên Miền Đang Bị Khóa</span>
-                            <span id="blockedCountBadge" class="badge badge-red">0</span>
-                        </div>
+                        <div class="row-between mb-2"><b>Danh sách bị khóa</b><span id="blockedCountBadge" class="badge badge-red">0</span></div>
                         <div id="blockedDomainList" class="scroll-sm"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- Xuất & Nhập File (.docx & .xlsx) -->
             <section id="bao-cao" class="card">
                 <div class="row-between">
-                    <div>
-                        <h3>Nhập &amp; Xuất Báo Cáo Quản Lý (.DOCX &amp; .XLSX)</h3>
-                        <p class="text-xs text-muted mt-1">Tải lên danh sách quân nhân từ file Word/Excel hoặc xuất báo cáo tổng hợp đầy đủ cả hai định dạng</p>
-                    </div>
+                    <h3>Nhập &amp; Xuất Báo Cáo (.DOCX &amp; .XLSX)</h3>
                     <div class="row-gap">
-                        <label class="btn-label btn-soft">
-                            <span>↑ Nhập File (.docx / .xlsx)</span>
-                            <input type="file" id="importFileInput" accept=".xlsx,.xls,.docx" onchange="handleImportFile(event)" class="hidden">
-                        </label>
-                        <button type="button" onclick="exportDocx()" class="btn-sky">Tải File .DOCX</button>
-                        <button type="button" onclick="exportXlsx()" class="btn-emerald">Tải File .XLSX</button>
-                        <button type="button" onclick="exportBothFiles()" class="btn-primary" style="color:#fde047;">Tải Cả 2 File</button>
+                        <label class="btn-label btn-soft"><span>↑ Nhập</span><input type="file" id="importFileInput" accept=".xlsx,.xls,.docx" onchange="handleImportFile(event)" class="hidden"></label>
+                        <button type="button" onclick="exportDocx()" class="btn-sky">.DOCX</button>
+                        <button type="button" onclick="exportXlsx()" class="btn-emerald">.XLSX</button>
+                        <button type="button" onclick="exportBothFiles()" class="btn-primary">Cả 2</button>
                     </div>
                 </div>
             </section>
         </main>
-
-        <footer>
-            Hệ thống Giám sát &amp; Quản lý Thời gian Sử dụng Thiết bị Di động (Bản CSS thuần) • Dữ liệu được bảo mật và đồng bộ tự động
-        </footer>
+        <footer>Hệ thống Giám sát Thiết bị Di động • Cloudflare WAF &amp; OTP Admin</footer>
     </div>
 
-    <!-- Màn hình tự động khóa khi hết giờ -->
     <div id="lockOverlay" class="hidden overlay-dark">
         <div class="auth-card lock-card">
             <h2 class="text-red mb-1">MÁY ĐÃ KHÓA — HẾT THỜI GIAN</h2>
-            <p class="text-xs text-muted mb-3">Thời gian sử dụng của máy này đã hết. Cần tài khoản <strong>Admin</strong> trên máy chủ quản trị mở khóa.</p>
             <div id="lockDetails" class="sub-card text-xs mb-3"></div>
             <div class="row-gap">
                 <button type="button" onclick="openAuthModal()" class="btn-yellow">Xác thực Admin mở khóa</button>
-                <button type="button" onclick="recheckLockStatus()" class="btn-soft">Kiểm tra mở khóa</button>
+                <button type="button" onclick="recheckLockStatus()" class="btn-soft">Kiểm tra</button>
             </div>
             <div id="lockStatusMsg" class="mt-2 text-xs font-bold"></div>
         </div>
     </div>
 
-    <!-- Hộp thoại xác thực Admin -->
     <div id="authModal" class="hidden overlay-dark">
         <div class="auth-card modal-card">
             <h2 class="mb-1">Xác Thực Tài Khoản</h2>
-            <p class="text-xs text-muted mb-3">Nhập tài khoản và mật khẩu. Quyền admin chỉ áp dụng cho máy chủ admin đã đăng ký.</p>
             <div class="stack mb-3">
-                <div>
-                    <label class="field-label">Tên tài khoản</label>
-                    <input id="authUser" placeholder="Nhập tên tài khoản...">
-                </div>
-                <div>
-                    <label class="field-label">Mật khẩu</label>
-                    <input id="authPass" type="password" placeholder="Nhập mật khẩu...">
+                <div><label class="field-label">Tài khoản</label><input id="authUser" oninput="syncModalAdminPhoneVisibility()"></div>
+                <div><label class="field-label">Mật khẩu</label><input id="authPass" type="password"></div>
+                <div id="modalAdminPhoneBox" class="otp-box stack hidden">
+                    <div class="otp-row"><input id="authPhone" type="tel" placeholder="+849xxxxxxxx"><button type="button" class="btn-yellow" onclick="sendOtp('modal')">Gửi OTP</button></div>
+                    <input id="authOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Mã OTP 6 số...">
+                    <div id="modalOtpHint" class="text-xs text-muted"></div>
                 </div>
             </div>
             <div class="row-gap">
@@ -953,1231 +523,235 @@
     <div id="toast" class="hidden"></div>
 
     <script>
-        // ==================== CẤU HÌNH ADMIN & SUPABASE ====================
         const ADMIN_PASSCODE = "Admin@2026";
         const SUPABASE_URL = "";
         const SUPABASE_ANON_KEY = "";
         const ROOM_CODE_DEFAULT = "phone-reg-shared-room-v1";
-
-        let supabaseClient = null;
-        function getSupabase() {
-            if (supabaseClient) return supabaseClient;
-            if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-                    db: { schema: "bttd" },
-                    auth: { persistSession: false, autoRefreshToken: false }
-                });
-            }
-            return supabaseClient;
-        }
+        const OTP_ENDPOINT = ""; // TODO: https://<worker>.workers.dev/send-otp
 
         const $ = id => document.getElementById(id);
         const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
         const pad2 = n => String(Math.max(0, Math.floor(n))).padStart(2, "0");
-        const fmtClock = sec => {
-            const s = Math.max(0, Math.floor(sec || 0));
-            const h = Math.floor(s / 3600);
-            const m = Math.floor((s % 3600) / 60);
-            const r = s % 60;
-            return h > 0 ? `${h}:${pad2(m)}:${pad2(r)}` : `${pad2(m)}:${pad2(r)}`;
-        };
-
-        function detectPlatform() {
-            const ua = navigator.userAgent || "";
-            if (/iPhone/i.test(ua)) return "iPhone";
-            if (/iPad/i.test(ua)) return "iPad";
-            if (/Android/i.test(ua)) return "Android";
-            if (/Windows/i.test(ua)) return "Windows";
-            if (/Mac/i.test(ua)) return "Mac";
-            return "Thiết bị";
-        }
-
-        function getDeviceId() {
-            let id = localStorage.getItem("phone_reg_dev_id");
-            if (!id) {
-                id = "PHONE-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Date.now().toString(36).slice(-4).toUpperCase();
-                localStorage.setItem("phone_reg_dev_id", id);
-            }
-            return id;
-        }
+        const fmtClock = sec => { const s = Math.max(0, Math.floor(sec || 0)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60; return h > 0 ? `${h}:${pad2(m)}:${pad2(r)}` : `${pad2(m)}:${pad2(r)}`; };
+        const normalizePhone = raw => { const d = String(raw || "").replace(/[^\d+]/g, ""); if (!d) return ""; if (d.startsWith("+")) return d; if (d.startsWith("0")) return "+84" + d.slice(1); return "+" + d; };
+        const getDeviceId = () => { let id = localStorage.getItem("phone_reg_dev_id"); if (!id) { id = "PHONE-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Date.now().toString(36).slice(-4).toUpperCase(); localStorage.setItem("phone_reg_dev_id", id); } return id; };
         const DEV_ID = getDeviceId();
 
-        function makeDefaultDevice(id, label = "") {
-            return {
-                device_id: id,
-                label: label || detectPlatform(),
-                owner: "",
-                quotaSec: 30 * 60,
-                usedSec: 0,
-                locked: false,
-                updatedAt: Date.now(),
-                approvedAt: 0,
-                approvedBy: ""
-            };
-        }
-
-        // ==================== TÀI KHOẢN & KHÓA 1 MÁY ADMIN ====================
-        const DEFAULT_ACCOUNTS = [
-            { username: "admin", fullName: "Quản trị hệ thống", role: "admin", password: ADMIN_PASSCODE, deviceId: "", disabled: false },
-            { username: "user01", fullName: "Người dùng máy phụ", role: "user", password: "User@2026", deviceId: "", disabled: false }
+        let accounts = JSON.parse(localStorage.getItem("mil_accounts_v1") || "null") || [
+            { username: "admin", fullName: "Quản trị hệ thống", role: "admin", password: ADMIN_PASSCODE, phone: "", deviceId: "", disabled: false },
+            { username: "user01", fullName: "Người dùng máy phụ", role: "user", password: "User@2026", phone: "", deviceId: "", disabled: false }
         ];
-
-        let accounts = (() => {
-            try {
-                const raw = JSON.parse(localStorage.getItem("mil_accounts_v1") || "null");
-                if (Array.isArray(raw) && raw.length) return raw;
-            } catch (e) {}
-            return DEFAULT_ACCOUNTS.slice();
-        })();
-
+        let cfConfig = Object.assign({ mode: "block_strict", workerUrl: "", adminPhone: "", lastRay: "", lastColo: "" }, JSON.parse(localStorage.getItem("mil_cf_config_v1") || "{}"));
         let adminOwnerDeviceId = localStorage.getItem("mil_admin_owner_device_v1") || "";
-
-        function saveAccounts() {
-            localStorage.setItem("mil_accounts_v1", JSON.stringify(accounts));
-        }
-
-        function setAdminOwnerDevice(did) {
-            adminOwnerDeviceId = did || "";
-            if (adminOwnerDeviceId) localStorage.setItem("mil_admin_owner_device_v1", adminOwnerDeviceId);
-            else localStorage.removeItem("mil_admin_owner_device_v1");
-            updateAdminSlotLabel();
-            schedulePush(true);
-        }
-
-        function updateAdminSlotLabel() {
-            const el = $("adminSlotStatus");
-            const badge = $("adminOwnerBadge");
-            const txt = adminOwnerDeviceId
-                ? (adminOwnerDeviceId === DEV_ID ? "Máy này là máy admin" : `Đã có máy admin (${adminOwnerDeviceId.slice(0, 10)}...)`)
-                : "Chưa khóa máy admin";
-            if (el) el.textContent = txt;
-            if (badge) badge.textContent = "Máy admin: " + (adminOwnerDeviceId ? (adminOwnerDeviceId === DEV_ID ? "Máy này" : adminOwnerDeviceId) : "Chưa khóa");
-        }
-
-        function verifyCredentials(username, password) {
-            const key = String(username || "").trim().toLowerCase();
-            const found = accounts.find(a => a.username.toLowerCase() === key);
-            if (found) {
-                if (found.disabled) return { ok: false, reason: "Tài khoản này đã bị khóa bởi Admin." };
-                if (found.password !== password) return { ok: false, reason: "Mật khẩu không chính xác." };
-                return { ok: true, account: found };
-            }
-            if (key === "admin" || key === "quanly" || key.startsWith("admin_")) {
-                if (password !== ADMIN_PASSCODE) return { ok: false, reason: "Mật khẩu quản trị không chính xác." };
-                const newAdmin = { username: key, fullName: "Quản trị viên", role: "admin", password, deviceId: DEV_ID, disabled: false };
-                accounts.push(newAdmin);
-                saveAccounts();
-                return { ok: true, account: newAdmin };
-            }
-            return { ok: false, reason: "Tài khoản chưa tồn tại. Hãy chọn tab Đăng ký máy mới." };
-        }
-
-        function resolveEffectiveRole(account) {
-            if (!account || account.role !== "admin") return "user";
-            if (!adminOwnerDeviceId) {
-                setAdminOwnerDevice(DEV_ID);
-                return "admin";
-            }
-            return adminOwnerDeviceId === DEV_ID ? "admin" : "user";
-        }
-
-        // ==================== DỮ LIỆU KHỞI TẠO ====================
-        const DEFAULT_DEVICES = [
-            { id: "DV-001", name: "Thượng úy Trần Minh Quân", unit: "Đại đội 1 - Tiểu đoàn 1", os: "Android", device: "Samsung Galaxy S23", usedMinutes: 42, limitMinutes: 60, online: true, apps: ["Zalo (18p)", "Báo Quân Đội (14p)", "YouTube (10p)"] },
-            { id: "DV-002", name: "Trung sĩ Lê Hoàng Nam", unit: "Trung đội 2 - Đại đội 1", os: "iPhone", device: "iPhone 14 Pro", usedMinutes: 68, limitMinutes: 60, online: true, apps: ["TikTok (35p)", "Facebook (20p)", "Zalo (13p)"] },
-            { id: "DV-003", name: "Binh nhất Phạm Quốc Bảo", unit: "Trung đội 1 - Đại đội 2", os: "Android", device: "Xiaomi Redmi Note 12", usedMinutes: 25, limitMinutes: 45, online: false, apps: ["Zalo (15p)", "Nghe nhạc (10p)"] }
+        let devices = JSON.parse(localStorage.getItem("mil_devices_v2") || "null") || [
+            { id: "DV-001", name: "Thượng úy Trần Minh Quân", unit: "Đại đội 1", os: "Android", device: "Galaxy S23", usedMinutes: 42, limitMinutes: 60, online: true, apps: ["Zalo (18p)"] }
         ];
-
-        const DEFAULT_BLOCKED = [
-            { domain: "taixiu88.club", reason: "Từ khóa: taixiu (Tài xỉu)", time: "Hôm nay, 08:15" },
-            { domain: "keonhacai-bongda.bet", reason: "Từ khóa: keonhacai / .bet (Cá độ)", time: "Hôm nay, 09:40" },
-            { domain: "nohu-vip99.win", reason: "Từ khóa: nohu (Nổ hũ đổi thưởng)", time: "Hôm nay, 14:20" }
-        ];
-
-        const GAMBLING_KEYWORDS = [
-            "cado", "ca-do", "taixiu", "tai-xiu", "lode", "lo-de", "nohu", "no-hu",
-            "casino", "nhacai", "nha-cai", "keonhacai", "kubet", "789bet", "sunwin",
-            "go88", "rikvip", "fun88", "w88", "m88", "fb88", "188bet", "xocdia",
-            "xoc-dia", "banca", "ban-ca", "danhbai", "danh-bai", ".bet", ".casino"
-        ];
-
-        let devices = JSON.parse(localStorage.getItem("mil_devices_v2")) || DEFAULT_DEVICES;
-        let blockedDomains = JSON.parse(localStorage.getItem("mil_blocked_v2")) || DEFAULT_BLOCKED;
-        let devicesById = (() => {
-            try {
-                const raw = JSON.parse(localStorage.getItem("phone_reg_devices_map_v1") || "null");
-                if (raw && typeof raw === "object" && !Array.isArray(raw)) return raw;
-            } catch (e) {}
-            return {};
-        })();
-        if (!devicesById[DEV_ID]) devicesById[DEV_ID] = makeDefaultDevice(DEV_ID);
-
-        let adminSession = (() => {
-            try {
-                const s = JSON.parse(sessionStorage.getItem("phone_reg_session_v1") || "null");
-                if (s && s.user) return s;
-            } catch (e) {}
-            return null;
-        })();
+        let blockedDomains = JSON.parse(localStorage.getItem("mil_blocked_v2") || "null") || [{ domain: "taixiu88.club", reason: "Từ khóa: taixiu", time: "Hôm nay" }];
+        let devicesById = JSON.parse(localStorage.getItem("phone_reg_devices_map_v1") || "{}");
+        if (!devicesById[DEV_ID]) devicesById[DEV_ID] = { device_id: DEV_ID, label: navigator.platform || "Máy", owner: "", quotaSec: 1800, usedSec: 0, locked: false, updatedAt: Date.now() };
+        let appUsageLogs = JSON.parse(localStorage.getItem("mil_app_usage_logs_v1") || "[]");
+        let adminSession = JSON.parse(sessionStorage.getItem("phone_reg_session_v1") || "null");
+        let pendingOtp = { phone: "", code: "", expiresAt: 0 };
+        let simInterval = null;
 
         const isAdmin = () => Boolean(adminSession && adminSession.role === "admin" && adminOwnerDeviceId === DEV_ID);
-        const getMyDevice = () => {
-            if (!devicesById[DEV_ID]) devicesById[DEV_ID] = makeDefaultDevice(DEV_ID);
-            return devicesById[DEV_ID];
-        };
+        const getMyDevice = () => devicesById[DEV_ID];
+        const isAdminUsername = u => { const k = String(u || "").trim().toLowerCase(); return k === "admin" || k === "quanly" || k.startsWith("admin_") || accounts.some(a => a.username.toLowerCase() === k && a.role === "admin"); };
 
-        let simInterval = null;
-        let pushTimer = null;
-
-        function saveDevicesMapLocal() {
-            try { localStorage.setItem("phone_reg_devices_map_v1", JSON.stringify(devicesById)); } catch (e) {}
-        }
-
-        function schedulePush(immediate = false) {
-            const sb = getSupabase();
-            if (!sb) return;
-            clearTimeout(pushTimer);
-            const run = async () => {
-                await sb.from("encrypted_rooms").upsert(
-                    { room_code: ROOM_CODE_DEFAULT, payload: { v: 3, devicesById, adminOwnerDeviceId, updated_at: Date.now() }, updated_at: new Date().toISOString() },
-                    { onConflict: "room_code" }
-                );
-            };
-            if (immediate) run();
-            else pushTimer = setTimeout(run, 600);
-        }
-
-        async function pullRemoteDevices() {
-            const sb = getSupabase();
-            if (!sb) return false;
-            const { data, error } = await sb.from("encrypted_rooms").select("payload").eq("room_code", ROOM_CODE_DEFAULT).maybeSingle();
-            if (error || !data?.payload) return false;
-            if (data.payload.adminOwnerDeviceId && !adminOwnerDeviceId) {
-                setAdminOwnerDevice(data.payload.adminOwnerDeviceId);
-            }
-            if (data.payload.devicesById) {
-                Object.entries(data.payload.devicesById).forEach(([did, rd]) => {
-                    if (!did || !rd) return;
-                    const local = devicesById[did];
-                    if (!local || (rd.approvedAt || 0) > (local.approvedAt || 0) || (rd.updatedAt || 0) >= (local.updatedAt || 0)) {
-                        devicesById[did] = { ...(local || makeDefaultDevice(did)), ...rd, device_id: did };
-                    }
-                });
-            }
-            saveDevicesMapLocal();
-            renderAdminDevices();
-            renderAdminAccounts();
-            renderUsedAppsSection();
-            updateLockAndTimerUI();
-            return true;
-        }
-
-        function saveState() {
+        function showToast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add("hidden"), 3000); }
+        function saveAll() {
+            localStorage.setItem("mil_accounts_v1", JSON.stringify(accounts));
             localStorage.setItem("mil_devices_v2", JSON.stringify(devices));
             localStorage.setItem("mil_blocked_v2", JSON.stringify(blockedDomains));
-            saveDevicesMapLocal();
-            saveAccounts();
-        }
-
-        function showToast(msg) {
-            const toast = $("toast");
-            toast.textContent = msg;
-            toast.classList.remove("hidden");
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
-        }
-
-        // ==================== THEO DÕI ỨNG DỤNG ĐÃ SỬ DỤNG TRÊN MÁY ĐĂNG KÝ ====================
-        const nowIso = () => new Date().toISOString();
-        const minutesAgoIso = (mins) => new Date(Date.now() - mins * 60000).toISOString();
-
-        const DEFAULT_APP_USAGE_LOGS = [
-            { id: "LOG-1", deviceId: "DV-001", deviceLabel: "Thượng úy Trần Minh Quân • Samsung Galaxy S23", appName: "Zalo", packageId: "com.zing.zalo", category: "Liên lạc", durationMinutes: 18, usedAt: minutesAgoIso(12) },
-            { id: "LOG-2", deviceId: "DV-001", deviceLabel: "Thượng úy Trần Minh Quân • Samsung Galaxy S23", appName: "Báo Quân Đội", packageId: "vn.qdnd.news", category: "Tin tức / Học tập", durationMinutes: 14, usedAt: minutesAgoIso(35) },
-            { id: "LOG-3", deviceId: "DV-001", deviceLabel: "Thượng úy Trần Minh Quân • Samsung Galaxy S23", appName: "YouTube", packageId: "com.google.android.youtube", category: "Giải trí", durationMinutes: 10, usedAt: minutesAgoIso(65) },
-            { id: "LOG-4", deviceId: "DV-002", deviceLabel: "Trung sĩ Lê Hoàng Nam • iPhone 14 Pro", appName: "TikTok", packageId: "com.zhiliaoapp.musically", category: "Mạng xã hội", durationMinutes: 35, usedAt: minutesAgoIso(8) },
-            { id: "LOG-5", deviceId: "DV-002", deviceLabel: "Trung sĩ Lê Hoàng Nam • iPhone 14 Pro", appName: "Facebook", packageId: "com.facebook.katana", category: "Mạng xã hội", durationMinutes: 20, usedAt: minutesAgoIso(45) },
-            { id: "LOG-6", deviceId: "DV-003", deviceLabel: "Binh nhất Phạm Quốc Bảo • Xiaomi Redmi Note 12", appName: "Zalo", packageId: "com.zing.zalo", category: "Liên lạc", durationMinutes: 15, usedAt: minutesAgoIso(180) }
-        ];
-
-        let appUsageLogs = JSON.parse(localStorage.getItem("mil_app_usage_logs_v1")) || DEFAULT_APP_USAGE_LOGS;
-
-        function saveAppUsageLogs() {
+            localStorage.setItem("phone_reg_devices_map_v1", JSON.stringify(devicesById));
             localStorage.setItem("mil_app_usage_logs_v1", JSON.stringify(appUsageLogs));
+            localStorage.setItem("mil_cf_config_v1", JSON.stringify(cfConfig));
         }
 
-        function formatUsedTime(isoStr) {
-            const d = new Date(isoStr);
-            if (Number.isNaN(d.getTime())) return "—";
-            return d.toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
-        }
+        function saveCloudflareConfig() { cfConfig.mode = $("cfModeSelect").value; cfConfig.workerUrl = $("cfWorkerUrl").value.trim(); cfConfig.adminPhone = normalizePhone($("cfAdminPhone").value); saveAll(); updateCloudflareBadges(); showToast("Đã lưu cấu hình Cloudflare."); }
+        function updateCloudflareBadges() { if ($("cfBadge")) $("cfBadge").textContent = "CF WAF: " + cfConfig.mode; if ($("cfBannerStatus")) $("cfBannerStatus").textContent = `Cloudflare WAF: ${cfConfig.mode}${cfConfig.lastColo ? " (" + cfConfig.lastColo + ")" : ""}`; if ($("cfRayBadge")) $("cfRayBadge").textContent = "Ray: " + (cfConfig.lastRay || "Local/Dev"); }
+        async function checkCloudflareTrace() { try { const r = await fetch("/cdn-cgi/trace", { cache: "no-store" }); if (!r.ok) throw 0; const m = Object.fromEntries((await r.text()).trim().split("\n").map(l => l.split("="))); cfConfig.lastRay = m.ray || ""; cfConfig.lastColo = m.colo || ""; saveAll(); updateCloudflareBadges(); $("cfTraceInfo").textContent = `IP: ${m.ip} • Colo: ${m.colo} • Ray: ${m.ray}`; } catch { updateCloudflareBadges(); $("cfTraceInfo").textContent = "Chưa phát hiện /cdn-cgi/trace (chạy localhost hoặc chưa bật Proxy)."; } }
+        async function syncBlockedToCloudflare() { if (!isAdmin()) return openAuthModal("Cần Admin."); if (!cfConfig.workerUrl) return showToast("Nhập Worker Sync URL trước."); const r = await fetch(cfConfig.workerUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: cfConfig.mode, domains: blockedDomains.map(b => b.domain), updatedAt: new Date().toISOString() }) }); showToast(r.ok ? "Đã đồng bộ WAF." : "Lỗi đồng bộ WAF."); }
 
-        function aggregateAppUsage(logs) {
-            const map = new Map();
-            for (const row of logs) {
-                const key = (row.packageId || row.appName || "").toLowerCase();
-                if (!map.has(key)) {
-                    map.set(key, {
-                        appName: row.appName,
-                        packageId: row.packageId || "",
-                        category: row.category || "Khác",
-                        openCount: 0,
-                        totalMinutes: 0,
-                        lastUsedAt: row.usedAt
-                    });
-                }
-                const item = map.get(key);
-                item.openCount += 1;
-                item.totalMinutes += Number(row.durationMinutes || 0);
-                if (new Date(row.usedAt) > new Date(item.lastUsedAt)) item.lastUsedAt = row.usedAt;
+        function syncLoginAdminPhoneVisibility() { const need = isAdminUsername($("loginUser").value); $("loginAdminPhoneBox").classList.toggle("hidden", !need); if (need && !$("loginAdminPhone").value && cfConfig.adminPhone) $("loginAdminPhone").value = cfConfig.adminPhone; }
+        function syncModalAdminPhoneVisibility() { const need = isAdminUsername($("authUser").value); $("modalAdminPhoneBox").classList.toggle("hidden", !need); if (need && !$("authPhone").value && cfConfig.adminPhone) $("authPhone").value = cfConfig.adminPhone; }
+
+        async function sendOtp(scope) {
+            const phone = normalizePhone((scope === "login" ? $("loginAdminPhone") : $("authPhone")).value);
+            const hint = scope === "login" ? $("loginOtpHint") : $("modalOtpHint");
+            if (phone.length < 10) { hint.textContent = "SĐT không hợp lệ."; return; }
+            const code = String(Math.floor(100000 + Math.random() * 900000));
+            pendingOtp = { phone, code, expiresAt: Date.now() + 180000 };
+            if (OTP_ENDPOINT) {
+                try { const r = await fetch(OTP_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ phone, purpose: "admin_login" }) }); if (r.ok) { hint.textContent = "Đã gửi OTP SMS tới " + phone; return; } } catch {}
             }
-            return Array.from(map.values()).sort((a, b) => b.totalMinutes - a.totalMinutes);
+            hint.innerHTML = `OTP thử nghiệm: <code>${code}</code>`;
         }
 
-        function syncDeviceAppsFromLogs(devId) {
-            const dev = devices.find(item => item.id === devId);
-            if (!dev) return;
-            const rows = appUsageLogs.filter(l => l.deviceId === devId);
-            if (!rows.length) return;
-            dev.apps = aggregateAppUsage(rows).slice(0, 5).map(a => `${a.appName} (${a.totalMinutes}p)`);
-        }
-
-        async function recordUsedAppOnDevice({ deviceId, appName, durationMinutes = 5, category = "Khác", packageId = "", usedAt = nowIso() }) {
-            const dev = devices.find(item => item.id === deviceId);
-            const entry = {
-                id: "LOG-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 5).toUpperCase(),
-                deviceId,
-                deviceLabel: dev ? `${dev.name} • ${dev.device}` : deviceId,
-                appName: String(appName || "Ứng dụng").trim(),
-                packageId: String(packageId || "").trim(),
-                category: String(category || "Khác").trim(),
-                durationMinutes: Math.max(1, Number(durationMinutes) || 1),
-                usedAt
-            };
-            appUsageLogs.unshift(entry);
-            saveAppUsageLogs();
-            syncDeviceAppsFromLogs(deviceId);
-            saveState();
-
-            const sb = getSupabase();
-            if (sb) {
-                try {
-                    await sb.from("app_usage_logs").insert([{
-                        device_code: deviceId,
-                        app_name: entry.appName,
-                        package_or_bundle_id: entry.packageId || null,
-                        category: entry.category,
-                        duration_seconds: entry.durationMinutes * 60,
-                        used_at: entry.usedAt
-                    }]);
-                } catch (err) {}
+        function verifyAdmin(u, p, phoneRaw, otpRaw) {
+            const key = u.trim().toLowerCase();
+            let acc = accounts.find(a => a.username.toLowerCase() === key);
+            if (!acc && (key === "admin" || key.startsWith("admin_")) && p === ADMIN_PASSCODE) {
+                acc = { username: key, fullName: "Quản trị viên", role: "admin", password: p, phone: "", deviceId: DEV_ID, disabled: false };
+                accounts.push(acc);
             }
-            return entry;
-        }
-
-        function populateUsedAppDeviceSelects() {
-            const filterSel = $("appLogDeviceSelect");
-            const formSel = $("logDeviceSelect");
-            if (!filterSel || !formSel) return;
-
-            const prevFilter = filterSel.value;
-            const prevForm = formSel.value;
-            const opts = devices.map(d => `<option value="${esc(d.id)}">${esc(d.id)} — ${esc(d.name)} (${esc(d.device)})</option>`).join("");
-            filterSel.innerHTML = `<option value="ALL">Tất cả máy đã đăng ký (${devices.length})</option>` + opts;
-            formSel.innerHTML = opts || `<option value="${esc(DEV_ID)}">${esc(DEV_ID)}</option>`;
-            if ([...filterSel.options].some(o => o.value === prevFilter)) filterSel.value = prevFilter;
-            if ([...formSel.options].some(o => o.value === prevForm)) formSel.value = prevForm;
-        }
-
-        function getFilteredAppLogs() {
-            const devFilter = $("appLogDeviceSelect")?.value || "ALL";
-            const periodFilter = $("appLogPeriodSelect")?.value || "ALL";
-            const now = Date.now();
-            const dayStart = new Date();
-            dayStart.setHours(0, 0, 0, 0);
-
-            return appUsageLogs.filter(row => {
-                if (devFilter !== "ALL" && row.deviceId !== devFilter) return false;
-                const t = new Date(row.usedAt).getTime();
-                if (periodFilter === "TODAY" && t < dayStart.getTime()) return false;
-                if (periodFilter === "7D" && t < now - 7 * 24 * 3600 * 1000) return false;
-                return true;
-            });
-        }
-
-        function renderUsedAppsSection() {
-            populateUsedAppDeviceSelects();
-            const summaryBody = $("usedAppsSummaryBody");
-            const historyList = $("usedAppsHistoryList");
-            if (!summaryBody || !historyList) return;
-
-            const filtered = getFilteredAppLogs();
-            const aggregated = aggregateAppUsage(filtered);
-            const totalMinutes = filtered.reduce((sum, r) => sum + Number(r.durationMinutes || 0), 0);
-
-            $("appSummaryCount").textContent = aggregated.length;
-            $("appSummaryMinutes").textContent = `${totalMinutes}p`;
-            $("appSummaryOpens").textContent = filtered.length;
-
-            if (!aggregated.length) {
-                summaryBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Chưa có dữ liệu ứng dụng đã dùng cho bộ lọc hiện tại.</td></tr>`;
-            } else {
-                summaryBody.innerHTML = aggregated.map(item => `
-                    <tr>
-                        <td><strong>${esc(item.appName)}</strong>${item.packageId ? `<div style="font-size:11px; color:var(--text-muted); font-family:monospace;">${esc(item.packageId)}</div>` : ""}</td>
-                        <td>${esc(item.category)}</td>
-                        <td><strong>${item.openCount} lần</strong></td>
-                        <td class="text-green font-bold">${item.totalMinutes} phút</td>
-                        <td class="text-xs text-muted">${esc(formatUsedTime(item.lastUsedAt))}</td>
-                    </tr>
-                `).join("");
+            if (!acc || acc.disabled || acc.password !== p) return { ok: false, reason: "Sai tài khoản hoặc mật khẩu." };
+            if (acc.role === "admin") {
+                const phone = normalizePhone(phoneRaw);
+                if (phone.length < 10) return { ok: false, reason: "Admin bắt buộc nhập SĐT." };
+                if (!pendingOtp.code || Date.now() > pendingOtp.expiresAt || pendingOtp.phone !== phone || pendingOtp.code !== String(otpRaw || "").trim()) return { ok: false, reason: "OTP không hợp lệ hoặc hết hạn." };
+                acc.phone = phone; cfConfig.adminPhone = phone; pendingOtp = { phone: "", code: "", expiresAt: 0 };
             }
-
-            if (!filtered.length) {
-                historyList.innerHTML = `<div class="text-xs text-muted">Không có phiên sử dụng nào trong khoảng thời gian này.</div>`;
-            } else {
-                historyList.innerHTML = filtered.slice(0, 12).map(row => `
-                    <div class="sub-card row-between" style="padding:8px 12px; font-size:12px;">
-                        <div><strong>${esc(row.appName)}</strong> <span class="text-muted">• ${esc(row.deviceLabel || row.deviceId)}</span></div>
-                        <div class="row-gap">
-                            <span class="app-chip font-bold">${row.durationMinutes}p</span>
-                            <span class="text-muted" style="font-size:11px;">${esc(formatUsedTime(row.usedAt))}</span>
-                        </div>
-                    </div>
-                `).join("");
-            }
+            if (acc.role === "admin" && !adminOwnerDeviceId) { adminOwnerDeviceId = DEV_ID; localStorage.setItem("mil_admin_owner_device_v1", DEV_ID); }
+            acc.deviceId = DEV_ID;
+            saveAll();
+            return { ok: true, account: acc, role: acc.role === "admin" && adminOwnerDeviceId === DEV_ID ? "admin" : "user" };
         }
 
-        async function syncUsedAppsFromRemote() {
-            const sb = getSupabase();
-            if (!sb) {
-                renderUsedAppsSection();
-                showToast("Đã làm mới danh sách ứng dụng đã dùng từ bộ nhớ thiết bị.");
-                return;
-            }
-            const { data, error } = await sb
-                .from("app_usage_logs")
-                .select("id, device_code, app_name, package_or_bundle_id, category, duration_seconds, used_at")
-                .order("used_at", { ascending: false })
-                .limit(200);
-            if (error || !Array.isArray(data)) {
-                renderUsedAppsSection();
-                showToast("Không thể tải log từ xa, đang hiển thị dữ liệu cục bộ.");
-                return;
-            }
-            const existingIds = new Set(appUsageLogs.map(x => String(x.id)));
-            data.forEach(r => {
-                const rid = String(r.id);
-                if (!existingIds.has(rid)) {
-                    const dev = devices.find(item => item.id === r.device_code);
-                    appUsageLogs.push({
-                        id: rid,
-                        deviceId: r.device_code,
-                        deviceLabel: dev ? `${dev.name} • ${dev.device}` : r.device_code,
-                        appName: r.app_name,
-                        packageId: r.package_or_bundle_id || "",
-                        category: r.category || "Khác",
-                        durationMinutes: Math.max(1, Math.round((Number(r.duration_seconds) || 0) / 60)),
-                        usedAt: r.used_at || nowIso()
-                    });
-                }
-            });
-            appUsageLogs.sort((a, b) => new Date(b.usedAt) - new Date(a.usedAt));
-            saveAppUsageLogs();
-            devices.forEach(d => syncDeviceAppsFromLogs(d.id));
-            saveState();
-            renderAll();
-            showToast("Đã đồng bộ lịch sử ứng dụng đã sử dụng.");
-        }
-
-        $("appUsageLogForm")?.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const deviceId = $("logDeviceSelect").value;
-            const appName = $("logAppName").value.trim();
-            const durationMinutes = parseInt($("logDurationMin").value, 10) || 5;
-            const category = $("logCategory").value;
-            const packageId = $("logPackageId").value.trim();
-            if (!deviceId || !appName) return;
-
-            await recordUsedAppOnDevice({ deviceId, appName, durationMinutes, category, packageId });
-            renderAll();
-            $("logAppName").value = "";
-            $("logPackageId").value = "";
-            showToast(`Đã ghi nhận ${appName} (${durationMinutes}p) trên máy ${deviceId}.`);
-        });
-
-        // ==================== LOADING, LOGIN & REGISTER ====================
-        function switchAuthMode(mode) {
-            const isReg = mode === "register";
-            $("tabAuthLogin").classList.toggle("active", !isReg);
-            $("tabAuthRegister").classList.toggle("active", isReg);
-            $("loginForm").classList.toggle("hidden", isReg);
-            $("registerAccountForm").classList.toggle("hidden", !isReg);
-            $("loginError").classList.add("hidden");
-            $("regAccError").classList.add("hidden");
-        }
-
-        function runLoadingSequence(callback) {
-            const screen = $("loadingScreen");
-            const bar = $("loadingBar");
-            const text = $("loadingText");
-            screen.classList.remove("hidden");
-            screen.style.opacity = "1";
-            bar.style.width = "20%";
-            text.textContent = "Đang kiểm tra kết nối máy chủ bảo mật...";
-
-            setTimeout(() => { bar.style.width = "65%"; text.textContent = "Đang nạp danh sách thiết bị & tường lửa tên miền..."; }, 380);
-            setTimeout(() => { bar.style.width = "100%"; text.textContent = "Sẵn sàng hoạt động!"; }, 800);
-            setTimeout(() => {
-                screen.style.opacity = "0";
-                setTimeout(() => { screen.classList.add("hidden"); if (callback) callback(); }, 350);
-            }, 1050);
-        }
+        function switchAuthMode(m) { const reg = m === "register"; $("tabAuthLogin").classList.toggle("active", !reg); $("tabAuthRegister").classList.toggle("active", reg); $("loginForm").classList.toggle("hidden", reg); $("registerAccountForm").classList.toggle("hidden", !reg); syncLoginAdminPhoneVisibility(); }
 
         window.addEventListener("DOMContentLoaded", () => {
             $("loginDevIdLabel").textContent = DEV_ID;
-            updateAdminSlotLabel();
-            const isLogged = sessionStorage.getItem("mil_logged_in") === "true";
-            runLoadingSequence(() => {
-                if (isLogged && adminSession) enterMainApp();
-                else $("loginScreen").classList.remove("hidden");
-            });
+            $("cfModeSelect").value = cfConfig.mode; $("cfWorkerUrl").value = cfConfig.workerUrl; $("cfAdminPhone").value = cfConfig.adminPhone;
+            updateCloudflareBadges(); checkCloudflareTrace(); syncLoginAdminPhoneVisibility();
+            $("loadingBar").style.width = "100%";
+            setTimeout(() => { $("loadingScreen").classList.add("hidden"); if (sessionStorage.getItem("mil_logged_in") === "true" && adminSession) enterMainApp(); else $("loginScreen").classList.remove("hidden"); }, 400);
         });
 
-        $("loginForm").addEventListener("submit", (e) => {
+        $("loginForm").addEventListener("submit", e => {
             e.preventDefault();
-            const u = $("loginUser").value.trim();
-            const p = $("loginPass").value;
-            const res = verifyCredentials(u, p);
-            if (!res.ok) {
-                $("loginError").textContent = res.reason;
-                $("loginError").classList.remove("hidden");
-                return;
-            }
-            const role = resolveEffectiveRole(res.account);
-            res.account.deviceId = DEV_ID;
-            saveAccounts();
-            sessionStorage.setItem("mil_logged_in", "true");
-            adminSession = { user: res.account.username, fullName: res.account.fullName, role, at: Date.now() };
-            sessionStorage.setItem("phone_reg_session_v1", JSON.stringify(adminSession));
-            $("loginError").classList.add("hidden");
-            $("loginScreen").classList.add("hidden");
-            runLoadingSequence(() => enterMainApp());
+            const r = verifyAdmin($("loginUser").value, $("loginPass").value, $("loginAdminPhone").value, $("loginAdminOtp").value);
+            if (!r.ok) { $("loginError").textContent = r.reason; $("loginError").classList.remove("hidden"); return; }
+            adminSession = { user: r.account.username, role: r.role };
+            sessionStorage.setItem("mil_logged_in", "true"); sessionStorage.setItem("phone_reg_session_v1", JSON.stringify(adminSession));
+            $("loginScreen").classList.add("hidden"); enterMainApp();
         });
 
-        $("registerAccountForm").addEventListener("submit", (e) => {
+        $("registerAccountForm").addEventListener("submit", e => {
             e.preventDefault();
             const u = $("regAccUser").value.trim().toLowerCase();
-            const fullName = $("regAccFullName").value.trim();
-            const pass = $("regAccPass").value;
-            if (!/^[a-z0-9._-]{3,32}$/i.test(u)) {
-                $("regAccError").textContent = "Tên tài khoản chỉ gồm chữ, số, dấu chấm/gạch dưới (3-32 ký tự).";
-                $("regAccError").classList.remove("hidden");
-                return;
-            }
-            if (accounts.some(a => a.username.toLowerCase() === u)) {
-                $("regAccError").textContent = "Tên tài khoản đã tồn tại.";
-                $("regAccError").classList.remove("hidden");
-                return;
-            }
-            const newAcc = { username: u, fullName, role: "user", password: pass, deviceId: DEV_ID, disabled: false };
-            accounts.push(newAcc);
-            saveAccounts();
-            sessionStorage.setItem("mil_logged_in", "true");
-            adminSession = { user: u, fullName, role: "user", at: Date.now() };
-            sessionStorage.setItem("phone_reg_session_v1", JSON.stringify(adminSession));
-            $("regAccError").classList.add("hidden");
-            $("loginScreen").classList.add("hidden");
-            showToast(`Đã đăng ký máy ${DEV_ID} với quyền user.`);
-            runLoadingSequence(() => enterMainApp());
+            if (accounts.some(a => a.username.toLowerCase() === u)) return;
+            accounts.push({ username: u, fullName: $("regAccFullName").value.trim(), role: "user", password: $("regAccPass").value, phone: "", deviceId: DEV_ID, disabled: false });
+            adminSession = { user: u, role: "user" };
+            sessionStorage.setItem("mil_logged_in", "true"); sessionStorage.setItem("phone_reg_session_v1", JSON.stringify(adminSession));
+            saveAll(); $("loginScreen").classList.add("hidden"); enterMainApp();
         });
 
-        function logout() {
-            sessionStorage.removeItem("mil_logged_in");
-            sessionStorage.removeItem("phone_reg_session_v1");
-            adminSession = null;
-            if (simInterval) clearInterval(simInterval);
-            $("mainApp").classList.add("hidden");
-            $("loginScreen").classList.remove("hidden");
-            switchAuthMode("login");
-        }
+        function logout() { sessionStorage.removeItem("mil_logged_in"); sessionStorage.removeItem("phone_reg_session_v1"); adminSession = null; clearInterval(simInterval); $("mainApp").classList.add("hidden"); $("loginScreen").classList.remove("hidden"); }
+        function enterMainApp() { $("mainApp").classList.remove("hidden"); goSlipStep(1); renderAll(); startSim(); }
 
-        function enterMainApp() {
-            $("mainApp").classList.remove("hidden");
-            goSlipStep(1);
-            renderAll();
-            startRealtimeSimulation();
-            pullRemoteDevices();
-        }
-
-        // ==================== ADMIN MODAL & KIỂM SOÁT TÀI KHOẢN ====================
-        function openAuthModal(prefillMsg = "") {
-            $("authUser").value = adminSession?.user || "";
-            $("authPass").value = "";
-            $("authMsg").textContent = prefillMsg;
-            $("authMsg").style.color = prefillMsg ? "var(--red-600)" : "var(--text-muted)";
-            $("authModal").classList.remove("hidden");
-            $("authPass").focus();
-        }
-
-        function requireAdminAction() {
-            if (!isAdmin()) {
-                openAuthModal("Chỉ máy chủ admin đã đăng ký mới có quyền thực hiện thao tác này.");
-                return false;
-            }
-            return true;
-        }
-
+        function openAuthModal(msg = "") { $("authUser").value = adminSession?.user || ""; $("authPass").value = ""; $("authOtp").value = ""; $("authMsg").textContent = msg; syncModalAdminPhoneVisibility(); $("authModal").classList.remove("hidden"); }
         $("authCloseBtn").addEventListener("click", () => $("authModal").classList.add("hidden"));
-        $("authSubmitBtn").addEventListener("click", async () => {
-            const u = $("authUser").value.trim();
-            const p = $("authPass").value;
-            const res = verifyCredentials(u, p);
-            if (!res.ok) {
-                $("authMsg").textContent = res.reason;
-                $("authMsg").style.color = "var(--red-600)";
-                return;
-            }
-            const role = resolveEffectiveRole(res.account);
-            res.account.deviceId = DEV_ID;
-            saveAccounts();
-            adminSession = { user: res.account.username, fullName: res.account.fullName, role, at: Date.now() };
+        $("authSubmitBtn").addEventListener("click", () => {
+            const r = verifyAdmin($("authUser").value, $("authPass").value, $("authPhone").value, $("authOtp").value);
+            if (!r.ok) { $("authMsg").textContent = r.reason; return; }
+            adminSession = { user: r.account.username, role: r.role };
             sessionStorage.setItem("phone_reg_session_v1", JSON.stringify(adminSession));
-            $("authModal").classList.add("hidden");
-            updateLockAndTimerUI();
-            renderAdminDevices();
-            renderAdminAccounts();
-            await pullRemoteDevices();
-            showToast(role === "admin" ? `Đã xác thực quyền Admin trên máy này (${adminSession.user})` : `Đăng nhập quyền User (đã có máy admin khác)`);
+            $("authModal").classList.add("hidden"); renderAll();
         });
+        $("authLogoutBtn").addEventListener("click", () => { adminSession = null; sessionStorage.removeItem("phone_reg_session_v1"); $("authModal").classList.add("hidden"); renderAll(); });
 
-        $("authLogoutBtn").addEventListener("click", () => {
-            adminSession = null;
-            sessionStorage.removeItem("phone_reg_session_v1");
-            $("authModal").classList.add("hidden");
-            updateLockAndTimerUI();
-            renderAdminDevices();
-            renderAdminAccounts();
-        });
-
-        function transferAdminDeviceToCurrent() {
-            if (!requireAdminAction()) return;
-            setAdminOwnerDevice(DEV_ID);
-            renderAdminAccounts();
-            showToast(`Đã khóa quyền máy admin cho ${DEV_ID}.`);
-        }
-
-        $("adminCreateAccForm").addEventListener("submit", (e) => {
-            e.preventDefault();
-            if (!requireAdminAction()) return;
-            const username = $("admNewAccUser").value.trim().toLowerCase();
-            const fullName = $("admNewAccName").value.trim();
-            const role = $("admNewAccRole").value === "admin" ? "admin" : "user";
-            const password = $("admNewAccPass").value;
-            if (!username || password.length < 4) return;
-            if (accounts.some(a => a.username.toLowerCase() === username)) {
-                $("adminMsg").textContent = "Tên tài khoản đã tồn tại.";
-                $("adminMsg").style.color = "var(--red-600)";
-                return;
-            }
-            accounts.push({ username, fullName, role, password, deviceId: "", disabled: false });
-            saveAccounts();
-            renderAdminAccounts();
-            e.target.reset();
-            $("adminMsg").textContent = `Đã tạo tài khoản ${username} (${role}).`;
-            $("adminMsg").style.color = "var(--emerald-600)";
-        });
-
-        function toggleAccountRole(username) {
-            if (!requireAdminAction()) return;
-            const acc = accounts.find(a => a.username === username);
-            if (!acc) return;
-            acc.role = acc.role === "admin" ? "user" : "admin";
-            saveAccounts();
-            renderAdminAccounts();
-            showToast(`Đã đổi vai trò ${username} thành ${acc.role}.`);
-        }
-
-        function toggleAccountDisabled(username) {
-            if (!requireAdminAction()) return;
-            const acc = accounts.find(a => a.username === username);
-            if (!acc) return;
-            if (adminSession && acc.username === adminSession.user && !acc.disabled) {
-                if (!confirm("Bạn đang khóa chính tài khoản admin đang đăng nhập. Tiếp tục?")) return;
-            }
-            acc.disabled = !acc.disabled;
-            saveAccounts();
-            renderAdminAccounts();
-            showToast(`${acc.disabled ? "Đã khóa" : "Đã mở khóa"} tài khoản ${username}.`);
-        }
-
-        function deleteAccount(username) {
-            if (!requireAdminAction()) return;
-            if (adminSession && username === adminSession.user) {
-                if (!confirm("Xóa chính tài khoản admin hiện tại sẽ đăng xuất bạn. Tiếp tục?")) return;
-            }
-            accounts = accounts.filter(a => a.username !== username);
-            saveAccounts();
-            if (adminSession && username === adminSession.user) { logout(); return; }
-            renderAdminAccounts();
-            showToast(`Đã xóa tài khoản ${username}.`);
-        }
-
-        function renderAdminAccounts() {
-            const tb = $("adminAccountsBody");
-            if (!tb) return;
-            if (!isAdmin()) {
-                tb.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Cần xác thực máy admin để xem và kiểm soát danh sách tài khoản.</td></tr>`;
-                return;
-            }
-            tb.innerHTML = accounts.map(acc => `
-                <tr>
-                    <td><strong>${esc(acc.username)}</strong></td>
-                    <td>${esc(acc.fullName || "—")}</td>
-                    <td><span class="badge ${acc.role === "admin" ? "badge-yellow" : "badge-sky"}" style="${acc.role === "admin" ? "color:#1e241b; background:#fde047;" : ""}">${esc(acc.role)}</span></td>
-                    <td style="font-family:monospace;">${esc(acc.deviceId || "—")}</td>
-                    <td>${acc.disabled ? `<span class="badge badge-red">Đã khóa</span>` : `<span class="badge badge-green">Hoạt động</span>`}</td>
-                    <td class="row-gap">
-                        <button type="button" onclick="toggleAccountRole('${esc(acc.username)}')" class="btn-soft">Đổi quyền</button>
-                        <button type="button" onclick="toggleAccountDisabled('${esc(acc.username)}')" class="btn-soft">${acc.disabled ? "Mở" : "Khóa"}</button>
-                        <button type="button" onclick="deleteAccount('${esc(acc.username)}')" class="btn-red">Xóa</button>
-                    </td>
-                </tr>
-            `).join("");
-        }
-
-        // ==================== QUẢN LÝ MÁY THEO device_id ====================
-        function renderAdminDevices() {
-            const sel = $("admTargetDevId"), tb = $("adminDevicesBody");
-            if (!sel || !tb) return;
-            const ids = Object.keys(devicesById);
-            if (!ids.length) { sel.innerHTML = ""; tb.innerHTML = `<tr><td colspan="5">Chưa có máy nào.</td></tr>`; return; }
-            const prev = sel.value;
-            sel.innerHTML = ids.map(id => {
-                const d = devicesById[id];
-                const who = d.owner ? ` — ${d.owner}` : ` — ${d.label || "Máy"}`;
-                return `<option value="${esc(id)}">${esc(id)}${esc(who)}${id === DEV_ID ? " [Máy này]" : ""}</option>`;
-            }).join("");
-            sel.value = ids.includes(prev) ? prev : DEV_ID;
-
-            tb.innerHTML = ids.map(id => {
-                const d = devicesById[id];
-                const locked = Boolean(d.locked || (d.usedSec >= d.quotaSec));
-                const badge = locked ? `<span class="badge badge-red">Đã khóa</span>` : `<span class="badge badge-green">Đang mở</span>`;
-                return `
-                <tr>
-                    <td><strong>${esc(id)}</strong>${id === DEV_ID ? ` <span class="badge badge-yellow" style="color:#1e241b; background:#fde047;">Máy này</span>` : ""}</td>
-                    <td>${esc(d.owner || "—")}<br><span class="text-xs text-muted">${esc(d.label || "Thiết bị")}</span></td>
-                    <td style="font-family:monospace;">${esc(fmtClock(d.usedSec))} / ${esc(fmtClock(d.quotaSec))}</td>
-                    <td>${badge}</td>
-                    <td class="row-gap">
-                        <button type="button" onclick="unlockDeviceById('${esc(id)}', $('admExtendMin').value)" class="btn-emerald">Mở khóa</button>
-                        <button type="button" onclick="lockDeviceById('${esc(id)}')" class="btn-red">Khóa</button>
-                        ${id !== DEV_ID ? `<button type="button" onclick="removeDeviceById('${esc(id)}')" class="btn-soft">Xóa</button>` : ""}
-                    </td>
-                </tr>`;
-            }).join("");
-        }
-
-        function unlockDeviceById(did, addMin) {
-            if (!requireAdminAction()) return;
-            const d = devicesById[did]; if (!d) return;
-            const mins = Math.max(1, Math.min(1440, Number(addMin) || 15));
-            d.quotaSec = Math.max(d.quotaSec || 0, d.usedSec || 0) + mins * 60;
-            d.locked = false; d.approvedAt = Date.now(); d.approvedBy = adminSession.user; d.updatedAt = Date.now();
-            saveDevicesMapLocal(); schedulePush(true); renderAdminDevices(); updateLockAndTimerUI();
-            $("adminMsg").textContent = `Đã mở khóa (+${mins} phút) cho máy ${did}.`;
-            $("adminMsg").style.color = "var(--emerald-600)";
-        }
-
-        function lockDeviceById(did) {
-            if (!requireAdminAction()) return;
-            const d = devicesById[did]; if (!d) return;
-            d.locked = true; d.approvedBy = adminSession.user; d.updatedAt = Date.now();
-            saveDevicesMapLocal(); schedulePush(true); renderAdminDevices(); updateLockAndTimerUI();
-            $("adminMsg").textContent = `Đã khóa máy ${did}.`;
-            $("adminMsg").style.color = "var(--red-600)";
-        }
-
-        function setQuotaDeviceById(did, qMin) {
-            if (!requireAdminAction()) return;
-            const d = devicesById[did]; if (!d) return;
-            const mins = Math.max(1, Math.min(1440, Number(qMin) || 30));
-            d.quotaSec = mins * 60;
-            if ((d.usedSec || 0) < d.quotaSec) { d.locked = false; d.approvedAt = Date.now(); }
-            d.approvedBy = adminSession.user; d.updatedAt = Date.now();
-            saveDevicesMapLocal(); schedulePush(true); renderAdminDevices(); updateLockAndTimerUI();
-            $("adminMsg").textContent = `Đã đặt giới hạn ${mins} phút cho máy ${did}.`;
-        }
-
-        function removeDeviceById(did) {
-            if (!requireAdminAction() || did === DEV_ID) return;
-            delete devicesById[did]; saveDevicesMapLocal(); schedulePush(true); renderAdminDevices();
-        }
-
-        $("admUnlockBtn").addEventListener("click", () => unlockDeviceById($("admTargetDevId").value, $("admExtendMin").value));
-        $("admSetQuotaBtn").addEventListener("click", () => setQuotaDeviceById($("admTargetDevId").value, $("admSetQuotaMin").value));
-        $("admLockBtn").addEventListener("click", () => lockDeviceById($("admTargetDevId").value));
-
-        function updateLockAndTimerUI() {
-            const myDev = getMyDevice();
-            const remSec = Math.max(0, (myDev.quotaSec || 0) - (myDev.usedSec || 0));
-            if ((myDev.locked || remSec <= 0) && !myDev.locked) {
-                myDev.locked = true; myDev.updatedAt = Date.now(); saveDevicesMapLocal(); schedulePush(true);
-            }
-
-            const admin = isAdmin();
-            updateAdminSlotLabel();
-            $("devIdBadge").textContent = "Máy: " + DEV_ID;
-            $("timerBadge").textContent = myDev.locked ? "Hết giờ — Đã khóa" : `Còn lại: ${fmtClock(remSec)} / ${fmtClock(myDev.quotaSec)}`;
-            $("roleBadge").textContent = adminSession ? (admin ? `Admin (${adminSession.user})` : `User (${adminSession.user})`) : "User";
-            $("adminAuthStatusTag").textContent = admin ? `Đã xác thực Admin (${adminSession.user})` : "Chế độ User / Chưa có quyền Admin";
-
-            // Nếu là user: chỉ hiện mỗi #phieu-dang-ky, ẩn toàn bộ các section khác và menu
-            const hideForUser = [
-                "tong-quan",
-                "adminDeviceSection",
-                "danh-sach",
-                "ung-dung-da-dung",
-                "an-ninh-mang",
-                "bao-cao"
-            ];
-            hideForUser.forEach(id => {
-                const el = $(id);
-                if (el) el.classList.toggle("hidden", !admin);
-            });
-
-            const topNav = document.querySelector("nav.top-nav");
-            if (topNav) topNav.classList.toggle("hidden", !admin);
-
-            const simBtn = $("simBtn");
-            if (simBtn) simBtn.classList.toggle("hidden", !admin);
-
-            const showLock = myDev.locked && !admin;
-            $("lockOverlay").classList.toggle("hidden", !showLock);
-            if (showLock) {
-                $("lockDetails").innerHTML = `<div><b>device_id:</b> ${esc(DEV_ID)}</div><div><b>Đã dùng:</b> ${esc(fmtClock(myDev.usedSec))}</div><div><b>Giới hạn:</b> ${esc(fmtClock(myDev.quotaSec))}</div>`;
-            }
-        }
-
-        async function recheckLockStatus() {
-            $("lockStatusMsg").textContent = "Đang kiểm tra trạng thái của " + DEV_ID + "...";
-            await pullRemoteDevices();
-            const unlocked = !getMyDevice().locked;
-            $("lockStatusMsg").textContent = unlocked ? "Máy này đã được mở khóa!" : "Máy này vẫn đang bị khóa.";
-            $("lockStatusMsg").style.color = unlocked ? "var(--emerald-600)" : "var(--red-600)";
-        }
-
-        // ==================== PHIẾU ĐĂNG KÝ 4 BƯỚC + CHỮ KÝ + QR ====================
-        let currentSlipStep = 1;
-        function goSlipStep(n) {
-            currentSlipStep = Math.max(1, Math.min(4, n));
-            document.querySelectorAll(".step-tab").forEach(b => b.classList.toggle("active", +b.dataset.step === currentSlipStep));
-            document.querySelectorAll(".reg-pane").forEach((p, idx) => p.classList.toggle("hidden", (idx + 1) !== currentSlipStep));
-            if (currentSlipStep === 4) renderSlipPreview();
-        }
+        // Stepper + Chữ ký + QR + Ô liên kết hồ sơ ở Bước 1
+        let currentSlipStep = 1, hasSig = false, drawingSig = false;
+        const sigCanvas = $("sigCanvas"), sigCtx = sigCanvas.getContext("2d");
+        sigCtx.lineWidth = 2.6; sigCtx.lineCap = "round"; sigCtx.strokeStyle = "#2d3722";
+        function goSlipStep(n) { currentSlipStep = Math.max(1, Math.min(4, n)); document.querySelectorAll(".step-tab").forEach(b => b.classList.toggle("active", +b.dataset.step === currentSlipStep)); document.querySelectorAll(".reg-pane").forEach((p, i) => p.classList.toggle("hidden", i + 1 !== currentSlipStep)); if (currentSlipStep === 4) renderSlipPreview(); }
         document.querySelectorAll(".step-tab").forEach(b => b.addEventListener("click", () => goSlipStep(+b.dataset.step)));
         $("prevSlipStep").addEventListener("click", () => goSlipStep(currentSlipStep - 1));
         $("nextSlipStep").addEventListener("click", () => goSlipStep(currentSlipStep + 1));
-
-        const sigCanvas = $("sigCanvas"), sigCtx = sigCanvas.getContext("2d");
-        let drawingSig = false, hasSig = false;
-        sigCtx.lineWidth = 2.6; sigCtx.lineCap = "round"; sigCtx.strokeStyle = "#2d3722";
-        function sigPos(e) {
-            const rect = sigCanvas.getBoundingClientRect();
-            const pt = e.touches ? e.touches[0] : e;
-            return { x: (pt.clientX - rect.left) * (sigCanvas.width / rect.width), y: (pt.clientY - rect.top) * (sigCanvas.height / rect.height) };
-        }
-        sigCanvas.addEventListener("pointerdown", e => {
-            if (getMyDevice().locked && !isAdmin()) return;
-            drawingSig = true; hasSig = true; const p = sigPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y);
-        });
-        sigCanvas.addEventListener("pointermove", e => {
-            if (!drawingSig || (getMyDevice().locked && !isAdmin())) return;
-            const p = sigPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); renderSlipPreview();
-        });
-        window.addEventListener("pointerup", () => { drawingSig = false; });
+        sigCanvas.addEventListener("pointerdown", e => { drawingSig = true; hasSig = true; const r = sigCanvas.getBoundingClientRect(); sigCtx.beginPath(); sigCtx.moveTo((e.clientX - r.left) * (sigCanvas.width / r.width), (e.clientY - r.top) * (sigCanvas.height / r.height)); });
+        sigCanvas.addEventListener("pointermove", e => { if (!drawingSig) return; const r = sigCanvas.getBoundingClientRect(); sigCtx.lineTo((e.clientX - r.left) * (sigCanvas.width / r.width), (e.clientY - r.top) * (sigCanvas.height / r.height)); sigCtx.stroke(); renderSlipPreview(); });
+        window.addEventListener("pointerup", () => drawingSig = false);
         $("clearSigBtn").addEventListener("click", () => { sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); hasSig = false; renderSlipPreview(); });
-
-        function drawQr(canvas, text) {
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d"), size = canvas.width;
-            ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size); ctx.fillStyle = "#1b241d";
-            const cells = 21, cell = Math.floor((size - 16) / cells), off = Math.floor((size - cells * cell) / 2);
-            let hash = 2166136261;
-            for (let i = 0; i < text.length; i++) { hash ^= text.charCodeAt(i); hash = Math.imul(hash, 16777619); }
-            for (let r = 0; r < cells; r++) {
-                for (let c = 0; c < cells; c++) {
-                    const finder = (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
-                    let on = false;
-                    if (finder) {
-                        const ir = r >= cells - 7 ? r - (cells - 7) : r;
-                        const ic = c >= cells - 7 ? c - (cells - 7) : c;
-                        on = ir === 0 || ir === 6 || ic === 0 || ic === 6 || (ir >= 2 && ir <= 4 && ic >= 2 && ic <= 4);
-                    } else { on = (((hash >>> ((r * cells + c) % 31)) ^ (r * 131 + c * 17)) & 1) === 1; }
-                    if (on) ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
-                }
-            }
-        }
 
         function getSlipFormData() {
             return {
-                fullName: $("slipName").value.trim(), unit: $("slipUnit").value.trim(), phone: $("slipPhone").value.trim(),
-                purpose: $("slipPurpose").value.trim(), model: $("slipModel").value.trim(), imei: $("slipImei").value.trim(),
-                quotaMin: Math.max(1, Math.min(1440, Number($("slipQuota").value) || 30)), note: $("slipNote").value.trim(),
+                fullName: $("slipName").value.trim(),
+                unit: $("slipUnit").value.trim(),
+                phone: $("slipPhone").value.trim(),
+                purpose: $("slipPurpose").value.trim(),
+                profileUrl: $("slipProfileUrl").value.trim(),
+                model: $("slipModel").value.trim(),
+                imei: $("slipImei").value.trim(),
+                quotaMin: Math.max(1, Math.min(1440, Number($("slipQuota").value) || 30)),
+                note: $("slipNote").value.trim(),
                 sig: hasSig ? sigCanvas.toDataURL("image/png") : ""
             };
         }
 
+        function drawQr(canvas, text) {
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d"), size = canvas.width, cells = 21, cell = Math.floor((size - 16) / cells), off = Math.floor((size - cells * cell) / 2);
+            ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size); ctx.fillStyle = "#1b241d";
+            let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+            for (let r = 0; r < cells; r++) for (let c = 0; c < cells; c++) if ((((h >>> ((r * cells + c) % 31)) ^ (r * 131 + c * 17)) & 1) === 1) ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
+        }
+
         function renderSlipPreview() {
             const d = getSlipFormData();
+            const safeProfileUrl = /^https?:\/\//i.test(d.profileUrl) ? d.profileUrl : "";
             const html = `
                 <div style="display:grid; grid-template-columns:100px 1fr; gap:4px 8px;">
                     <span class="text-muted font-bold">device_id:</span><b>${esc(DEV_ID)}</b>
                     <span class="text-muted font-bold">Họ tên:</span><span>${esc(d.fullName || "—")}</span>
                     <span class="text-muted font-bold">Đơn vị:</span><span>${esc(d.unit || "—")}</span>
                     <span class="text-muted font-bold">SĐT:</span><span>${esc(d.phone || "—")}</span>
-                    <span class="text-muted font-bold">Dòng máy:</span><span>${esc(d.model || "—")}</span>
-                    <span class="text-muted font-bold">IMEI/Mã:</span><span>${esc(d.imei || "—")}</span>
-                    <span class="text-muted font-bold">Giới hạn:</span><b>${esc(d.quotaMin)} phút</b>
                     <span class="text-muted font-bold">Mục đích:</span><span>${esc(d.purpose || "—")}</span>
+                    <span class="text-muted font-bold">Hồ sơ / Điểm:</span><span>${safeProfileUrl ? `<a href="${esc(safeProfileUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--sky-700); word-break:break-all;">${esc(safeProfileUrl)}</a>` : "—"}</span>
+                    <span class="text-muted font-bold">Dòng máy:</span><span>${esc(d.model || "—")}</span>
+                    <span class="text-muted font-bold">Giới hạn:</span><b>${esc(d.quotaMin)} phút</b>
                 </div>
-                ${d.sig ? `<div class="mt-2"><img src="${d.sig}" alt="Chữ ký" style="max-height:54px; border-radius:8px; border:1px solid var(--border-color); background:#fff; padding:2px;"></div>` : ""}
-                <div class="row-gap mt-3" style="padding-top:10px; border-top:1px dashed var(--border-color);">
-                    <canvas id="slipQrCanvas" width="72" height="72" style="border-radius:8px; border:1px solid var(--border-color); background:#fff;"></canvas>
-                    <div class="text-xs text-muted">Mã QR bàn giao thiết bị<br><strong style="color:var(--text-heading);">${esc(DEV_ID)}</strong></div>
-                </div>`;
+                ${d.sig ? `<div class="mt-2"><img src="${d.sig}" style="max-height:54px; background:#fff; padding:2px; border-radius:6px;"></div>` : ""}
+                <div class="row-gap mt-3"><canvas id="slipQrCanvas" width="72" height="72" style="background:#fff; border-radius:8px;"></canvas><div class="text-xs text-muted">${esc(DEV_ID)}</div></div>`;
             $("slipLivePreview").innerHTML = html;
             if (currentSlipStep === 4) $("slipFinalSummary").innerHTML = html;
-            drawQr($("slipQrCanvas"), JSON.stringify({ device_id: DEV_ID, name: d.fullName, model: d.model, quotaMin: d.quotaMin }));
+            drawQr($("slipQrCanvas"), JSON.stringify({ device_id: DEV_ID, name: d.fullName, profileUrl: safeProfileUrl, quotaMin: d.quotaMin }));
         }
 
-        ["slipName","slipUnit","slipPhone","slipPurpose","slipModel","slipImei","slipQuota","slipNote"].forEach(id => $(id).addEventListener("input", renderSlipPreview));
+        ["slipName","slipUnit","slipPhone","slipPurpose","slipProfileUrl","slipModel","slipImei","slipQuota","slipNote"].forEach(id => $(id).addEventListener("input", renderSlipPreview));
 
         $("saveSlipBtn").addEventListener("click", () => {
-            const myDev = getMyDevice();
-            if (myDev.locked && !isAdmin()) { $("slipMsg").textContent = "Máy này đang bị khóa. Cần Admin mở khóa."; $("slipMsg").style.color = "var(--red-600)"; return; }
             const d = getSlipFormData();
-            if (!d.fullName || !d.model) { $("slipMsg").textContent = "Vui lòng nhập Họ và tên và Dòng máy điện thoại."; $("slipMsg").style.color = "var(--red-600)"; return; }
-            myDev.label = d.model + (d.imei ? ` (${d.imei})` : ""); myDev.owner = d.fullName;
-            myDev.quotaSec = d.quotaMin * 60; myDev.usedSec = 0; myDev.locked = false; myDev.updatedAt = Date.now();
-            saveDevicesMapLocal(); schedulePush(true);
-            devices.unshift({
-                id: "DV-" + String(Date.now()).slice(-4), name: d.fullName, unit: d.unit || "Đơn vị đăng ký",
-                os: d.model.toLowerCase().includes("iphone") ? "iPhone" : "Android", device: `${d.model} [${DEV_ID}]`,
-                usedMinutes: 0, limitMinutes: d.quotaMin, online: true, apps: [d.purpose || "Liên lạc / Học tập"]
-            });
-            saveState(); renderAll();
-            $("slipMsg").textContent = `Đã lưu phiếu và bắt đầu đếm giờ (${d.quotaMin} phút) cho ${DEV_ID}.`;
-            $("slipMsg").style.color = "var(--emerald-600)";
-            showToast("Đã kích hoạt phiếu đăng ký & bộ đếm giờ!");
+            if (!d.fullName || !d.model) { $("slipMsg").textContent = "Nhập Họ tên và Dòng máy."; return; }
+            const my = getMyDevice(); my.owner = d.fullName; my.label = d.model; my.quotaSec = d.quotaMin * 60; my.usedSec = 0; my.locked = false;
+            devices.unshift({ id: "DV-" + String(Date.now()).slice(-4), name: d.fullName, unit: d.unit || "Đơn vị", os: /iphone/i.test(d.model) ? "iPhone" : "Android", device: d.model, usedMinutes: 0, limitMinutes: d.quotaMin, online: true, apps: [d.purpose || "Liên lạc"] });
+            saveAll(); renderAll(); $("slipMsg").textContent = "Đã lưu phiếu & bắt đầu đếm giờ.";
         });
 
-        // ==================== RENDER GIAO DIỆN ====================
-        function getOSBadge(os) {
-            return os === "iPhone" ? `<span class="badge badge-sky">iPhone</span>` : `<span class="badge badge-green">Android</span>`;
-        }
-
         function renderAll() {
-            renderStats();
-            renderDevices();
-            renderBlockedDomains();
-            renderAdminDevices();
-            renderAdminAccounts();
-            renderUsedAppsSection();
-            renderSlipPreview();
-            updateLockAndTimerUI();
-        }
-
-        function renderStats() {
-            $("statTotal").textContent = devices.length;
-            $("statOnline").textContent = devices.filter(d => d.online).length;
-            $("statOvertime").textContent = devices.filter(d => d.usedMinutes > d.limitMinutes).length;
-            $("statBlocked").textContent = blockedDomains.length;
+            const admin = isAdmin(), my = getMyDevice();
+            ["tong-quan","adminDeviceSection","danh-sach","ung-dung-da-dung","an-ninh-mang","bao-cao"].forEach(id => $(id).classList.toggle("hidden", !admin));
+            document.querySelector("nav.top-nav").classList.toggle("hidden", !admin);
+            $("simBtn").classList.toggle("hidden", !admin);
+            $("devIdBadge").textContent = "Máy: " + DEV_ID;
+            $("timerBadge").textContent = my.locked ? "Đã khóa" : "Còn lại: " + fmtClock((my.quotaSec || 0) - (my.usedSec || 0));
+            $("roleBadge").textContent = admin ? `Admin (${adminSession.user})` : "User";
+            $("adminOwnerBadge").textContent = "Máy admin: " + (adminOwnerDeviceId || "Chưa khóa");
+            $("lockOverlay").classList.toggle("hidden", !(my.locked && !admin));
+            $("statTotal").textContent = devices.length; $("statOnline").textContent = devices.filter(d => d.online).length; $("statOvertime").textContent = devices.filter(d => d.usedMinutes > d.limitMinutes).length; $("statBlocked").textContent = blockedDomains.length;
+            renderDevices(); renderBlockedDomains(); renderSlipPreview();
         }
 
         function renderDevices() {
-            const keyword = $("searchInput").value.toLowerCase().trim();
-            const container = $("deviceList");
-            const filtered = devices.filter(d => d.name.toLowerCase().includes(keyword) || d.unit.toLowerCase().includes(keyword) || d.device.toLowerCase().includes(keyword));
-            if (!filtered.length) { container.innerHTML = `<div class="text-xs text-muted" style="text-align:center; padding:24px;">Không tìm thấy thiết bị phù hợp.</div>`; return; }
-
-            container.innerHTML = filtered.map(d => {
-                const percent = Math.min(100, Math.round((d.usedMinutes / d.limitMinutes) * 100));
-                const isOver = d.usedMinutes > d.limitMinutes;
-                const barColor = isOver ? "#dc2626" : (percent > 80 ? "#d97706" : "#059669");
-                return `
-                <div class="sub-card" style="${isOver ? "border-color:#dc2626;" : ""}">
-                    <div class="row-between">
-                        <div>
-                            <div class="row-gap">
-                                <span class="dot ${d.online ? "dot-online" : "dot-offline"}"></span>
-                                <h4>${esc(d.name)}</h4>
-                                ${getOSBadge(d.os)}
-                                ${isOver ? `<span class="badge badge-red">Vượt định mức</span>` : ""}
-                            </div>
-                            <p class="text-xs text-muted mt-1">${esc(d.unit)} • Thiết bị: <b>${esc(d.device)}</b></p>
-                        </div>
-                        <div class="row-gap">
-                            <button type="button" onclick="addMinutes('${d.id}', 5)" class="btn-soft">+5p</button>
-                            <button type="button" onclick="toggleOnline('${d.id}')" class="btn-soft">${d.online ? "Ngắt" : "Bật Online"}</button>
-                            <button type="button" onclick="removeDevice('${d.id}')" class="btn-red">Xóa</button>
-                        </div>
-                    </div>
-                    <div class="mt-2">
-                        <div class="row-between text-xs">
-                            <span class="text-muted">Thời gian đã dùng hôm nay:</span>
-                            <b class="${isOver ? "text-red" : ""}">${d.usedMinutes} / ${d.limitMinutes} phút (${percent}%)</b>
-                        </div>
-                        <div class="bar-bg"><div class="bar-fill" style="width:${percent}%; background:${barColor};"></div></div>
-                    </div>
-                    <div class="row-gap mt-2" style="padding-top:8px; border-top:1px solid var(--border-color);">
-                        <span class="text-xs text-muted">Ứng dụng truy cập:</span>
-                        ${d.apps.map(app => `<span class="app-chip">${esc(app)}</span>`).join("")}
-                    </div>
-                </div>`;
-            }).join("");
+            const kw = ($("searchInput").value || "").toLowerCase();
+            $("deviceList").innerHTML = devices.filter(d => (d.name + d.unit + d.device).toLowerCase().includes(kw)).map(d => `<div class="sub-card"><div class="row-between"><b>${esc(d.name)}</b><span class="badge badge-green">${d.usedMinutes}/${d.limitMinutes}p</span></div><div class="text-xs text-muted">${esc(d.unit)} • ${esc(d.device)}</div></div>`).join("");
         }
-
-        function renderBlockedDomains() {
-            const container = $("blockedDomainList");
-            $("blockedCountBadge").textContent = blockedDomains.length;
-            if (!blockedDomains.length) { container.innerHTML = `<div class="text-xs text-muted" style="text-align:center; padding:12px;">Chưa có tên miền nào bị khóa.</div>`; return; }
-            container.innerHTML = blockedDomains.map((item, idx) => `
-                <div class="row-between" style="padding:8px 10px; border-radius:10px; background:var(--bg-card); border:1px solid rgba(220,38,38,0.35); font-size:12px;">
-                    <div><div class="font-bold text-red">${esc(item.domain)}</div><div class="text-muted" style="font-size:11px;">${esc(item.reason)} • ${esc(item.time)}</div></div>
-                    <button type="button" onclick="unblockDomain(${idx})" class="btn-soft">Gỡ khóa</button>
-                </div>`).join("");
-        }
-
-        // ==================== THAO TÁC THIẾT BỊ & ĐẾM GIÂY ====================
-        $("registerForm").addEventListener("submit", (e) => {
-            e.preventDefault();
-            const newDev = {
-                id: "DV-" + String(Date.now()).slice(-4), name: $("regName").value.trim(), unit: $("regUnit").value.trim(),
-                os: $("regOS").value, device: $("regDevice").value.trim(), usedMinutes: 0,
-                limitMinutes: parseInt($("regLimit").value, 10) || 60, online: true, apps: ["Mới kết nối App (0p)"]
-            };
-            devices.unshift(newDev); saveState(); renderAll(); e.target.reset();
-            showToast("Đã đăng ký thiết bị cho " + newDev.name);
-        });
-
-        function addMinutes(id, mins) {
-            const d = devices.find(item => item.id === id);
-            if (!d) return;
-            d.usedMinutes += mins; d.online = true;
-            const primaryApp = (d.apps[0] || "Zalo").split(" (")[0];
-            recordUsedAppOnDevice({ deviceId: d.id, appName: primaryApp, durationMinutes: mins, category: "Hoạt động App" });
-            saveState(); renderAll();
-        }
-
-        function toggleOnline(id) { const d = devices.find(item => item.id === id); if (d) { d.online = !d.online; saveState(); renderAll(); } }
-        function removeDevice(id) { devices = devices.filter(item => item.id !== id); saveState(); renderAll(); showToast("Đã xóa thiết bị khỏi danh sách."); }
-
-        function startRealtimeSimulation() {
-            if (simInterval) clearInterval(simInterval);
-            let secTick = 0;
-            simInterval = setInterval(async () => {
-                if (document.hidden) return;
-                secTick++;
-                const myDev = getMyDevice();
-                if (myDev.locked && !isAdmin()) await pullRemoteDevices();
-                else if (!myDev.locked) {
-                    myDev.usedSec = (myDev.usedSec || 0) + 1;
-                    if (myDev.usedSec >= (myDev.quotaSec || 1800)) { myDev.locked = true; myDev.updatedAt = Date.now(); saveDevicesMapLocal(); schedulePush(true); }
-                    else if (myDev.usedSec % 10 === 0) { myDev.updatedAt = Date.now(); saveDevicesMapLocal(); schedulePush(true); }
-                    else saveDevicesMapLocal();
-                }
-                updateLockAndTimerUI();
-                if (secTick % 8 === 0) {
-                    let updated = false;
-                    devices.forEach(d => { if (d.online) { d.usedMinutes += 1; updated = true; } });
-                    if (updated) { saveState(); renderStats(); renderDevices(); }
-                }
-            }, 1000);
-        }
-
-        function toggleRealtimeSim() {
-            const btn = $("simBtn");
-            if (simInterval) {
-                clearInterval(simInterval); simInterval = null;
-                btn.textContent = "○ Tạm dừng đồng bộ";
-                showToast("Đã tạm dừng nhận tín hiệu tự động.");
-            } else {
-                startRealtimeSimulation();
-                btn.textContent = "● Đang nhận tín hiệu";
-                showToast("Đã bật nhận tín hiệu thời gian thực.");
-            }
-        }
-
-        // ==================== QUÉT & CHẶN CỜ BẠC ====================
-        function fillSampleUrls() {
-            $("urlScanInput").value = ["https://qdnd.vn","https://tai-xiu-sunwin88.club","https://keonhacai-cado247.bet","https://zalo.me","https://xocdia-casino-vn.win"].join("\n");
-        }
-
-        function scanAndBlockUrls() {
-            const raw = $("urlScanInput").value.trim();
-            if (!raw) { showToast("Vui lòng nhập danh sách tên miền hoặc nhật ký cần quét."); return; }
-            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            let newlyBlocked = 0;
-            lines.forEach(line => {
-                const cleanDomain = line.replace(/^https?:\/\//i, "").split("/")[0].toLowerCase();
-                const matchedKw = GAMBLING_KEYWORDS.find(kw => cleanDomain.includes(kw));
-                if (matchedKw && !blockedDomains.some(b => b.domain === cleanDomain)) {
-                    blockedDomains.unshift({ domain: cleanDomain, reason: `Phát hiện từ khóa: "${matchedKw}"`, time: "Vừa quét xong" });
-                    newlyBlocked++;
-                }
-            });
-            saveState(); renderAll();
-            const box = $("scanResultBox");
-            box.classList.remove("hidden");
-            box.innerHTML = newlyBlocked > 0
-                ? `<b class="text-red">Cảnh báo:</b> Đã phát hiện và tự động khóa <b>${newlyBlocked}</b> trang web có dấu hiệu cờ bạc/cá độ!`
-                : `<b class="text-green">An toàn:</b> Không phát hiện thêm tên miền cờ bạc mới.`;
-        }
-
-        function unblockDomain(idx) { blockedDomains.splice(idx, 1); saveState(); renderAll(); showToast("Đã gỡ khóa tên miền."); }
-
-        // ==================== XUẤT & NHẬP FILE (.DOCX & .XLSX) ====================
-        function exportXlsx() {
-            const rows = devices.map((d, i) => ({
-                "STT": i + 1, "Mã thiết bị": d.id, "Họ tên / Cấp bậc": d.name, "Đơn vị": d.unit,
-                "Hệ điều hành": d.os, "Tên máy": d.device, "Đã dùng (phút)": d.usedMinutes,
-                "Định mức (phút)": d.limitMinutes, "Trạng thái": d.usedMinutes > d.limitMinutes ? "Vượt định mức" : "Đạt yêu cầu",
-                "Ứng dụng truy cập": d.apps.join(", ")
-            }));
-            const ws = XLSX.utils.json_to_sheet(rows);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "GiamSatThietBi");
-            const wsApps = XLSX.utils.json_to_sheet(appUsageLogs.map((r, i) => ({
-                "STT": i + 1, "Mã máy": r.deviceId, "Tên ứng dụng": r.appName, "Package ID": r.packageId || "",
-                "Nhóm": r.category, "Thời lượng (phút)": r.durationMinutes, "Thời điểm": formatUsedTime(r.usedAt)
-            })));
-            XLSX.utils.book_append_sheet(wb, wsApps, "NhatKyUngDung");
-            const wsBlocked = XLSX.utils.json_to_sheet(blockedDomains.map((b, i) => ({
-                "STT": i + 1, "Tên miền bị khóa": b.domain, "Lý do phát hiện": b.reason, "Thời điểm khóa": b.time
-            })));
-            XLSX.utils.book_append_sheet(wb, wsBlocked, "TenMienBiChan");
-            XLSX.writeFile(wb, "Bao_Cao_Giam_Sat_Thiet_Bi.xlsx");
-            showToast("Đã tải xuống file Excel (.xlsx)!");
-        }
-
-        async function exportDocx() {
-            const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType } = window.docx;
-            const tableRows = [
-                new TableRow({ children: ["STT", "Họ tên / Cấp bậc", "Đơn vị", "HĐH", "Thời gian (Phút)", "Ứng dụng truy cập"].map(h => new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: h, bold: true })] })] })) }),
-                ...devices.map((d, idx) => new TableRow({ children: [String(idx + 1), d.name, d.unit, d.os, `${d.usedMinutes}/${d.limitMinutes}p`, d.apps.join(", ")].map(val => new TableCell({ children: [new Paragraph(val)] })) }))
-            ];
-            const doc = new Document({
-                sections: [{
-                    children: [
-                        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "BÁO CÁO GIÁM SÁT THỜI GIAN SỬ DỤNG THIẾT BỊ DI ĐỘNG", bold: true, size: 28 })] }),
-                        new Paragraph({ text: "" }),
-                        new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: tableRows }),
-                        new Paragraph({ text: "" }),
-                        new Paragraph({ children: [new TextRun({ text: `Danh sách tên miền cờ bạc/cá độ đã khóa (${blockedDomains.length} trang):`, bold: true })] }),
-                        ...blockedDomains.map(b => new Paragraph(`• ${b.domain} (${b.reason})`))
-                    ]
-                }]
-            });
-            const blob = await Packer.toBlob(doc);
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a"); a.href = url; a.download = "Bao_Cao_Giam_Sat_Thiet_Bi.docx"; a.click(); URL.revokeObjectURL(url);
-            showToast("Đã tải xuống file Word (.docx)!");
-        }
-
-        async function exportBothFiles() { exportXlsx(); await exportDocx(); showToast("Đã xuất thành công cả hai file .DOCX và .XLSX!"); }
-
-        function handleImportFile(event) {
-            const file = event.target.files[0]; if (!file) return;
-            const ext = file.name.split(".").pop().toLowerCase();
-            if (ext === "xlsx" || ext === "xls") {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const wb = XLSX.read(e.target.result, { type: "array" });
-                    const data = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-                    data.forEach((row, i) => {
-                        const name = row["Họ tên / Cấp bậc"] || row["Họ tên"] || row["Name"];
-                        if (name) {
-                            devices.push({
-                                id: "IMP-" + (i + 1), name: String(name), unit: String(row["Đơn vị"] || "Đơn vị mới"),
-                                os: String(row["Hệ điều hành"] || "Android").includes("iPhone") ? "iPhone" : "Android",
-                                device: String(row["Tên máy"] || "Thiết bị di động"), usedMinutes: Number(row["Đã dùng (phút)"] || 0),
-                                limitMinutes: Number(row["Định mức (phút)"] || 60), online: true,
-                                apps: String(row["Ứng dụng truy cập"] || "Zalo (0p)").split(",").map(s => s.trim())
-                            });
-                        }
-                    });
-                    saveState(); renderAll(); showToast(`Đã nhập dữ liệu từ file Excel (${file.name})!`);
-                };
-                reader.readAsArrayBuffer(file);
-            } else if (ext === "docx") {
-                const reader = new FileReader();
-                reader.onload = async (e) => {
-                    const result = await mammoth.extractRawText({ arrayBuffer: e.target.result });
-                    const lines = result.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-                    let added = 0;
-                    lines.forEach((line, idx) => {
-                        if (line.includes("-")) {
-                            const parts = line.split("-");
-                            devices.push({
-                                id: "DOC-" + (idx + 1), name: parts[0].trim(), unit: (parts[1] || "Đơn vị nhập từ Word").trim(),
-                                os: line.toLowerCase().includes("iphone") ? "iPhone" : "Android", device: "Thiết bị đồng bộ",
-                                usedMinutes: 0, limitMinutes: 60, online: true, apps: ["Zalo (0p)"]
-                            });
-                            added++;
-                        }
-                    });
-                    saveState(); renderAll(); showToast(`Đã đọc file Word (${file.name}), thêm ${added} thiết bị.`);
-                };
-                reader.readAsArrayBuffer(file);
-            }
-            event.target.value = "";
-        }
-
-        // ==================== CÀI ĐẶT PWA ANDROID / IPHONE ====================
-        let deferredInstallPrompt = null;
-        const installAndroidBtn = $("installAndroidBtn");
-        const installIphoneBtn = $("installIphoneBtn");
-        const installHelp = $("installHelp");
-
-        function showInstallHelp(message) {
-            if (!installHelp) return;
-            installHelp.innerHTML = message;
-            installHelp.classList.remove("hidden");
-        }
-
-        window.addEventListener("beforeinstallprompt", (event) => {
-            event.preventDefault();
-            deferredInstallPrompt = event;
-            if (installAndroidBtn) installAndroidBtn.textContent = "⬇ Cài ứng dụng";
-        });
-
-        if (installAndroidBtn) installAndroidBtn.addEventListener("click", async () => {
-            if (deferredInstallPrompt) {
-                deferredInstallPrompt.prompt();
-                await deferredInstallPrompt.userChoice;
-                deferredInstallPrompt = null;
-            } else {
-                showInstallHelp("<strong>Android:</strong> Mở trang này bằng Chrome, nhấn dấu <strong>⋮</strong> ở góc trên → chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong> → xác nhận Cài đặt.");
-            }
-        });
-
-        if (installIphoneBtn) installIphoneBtn.addEventListener("click", () => {
-            showInstallHelp("<strong>iPhone / iPad:</strong> Mở trang bằng <strong>Safari</strong> → nhấn nút <strong>Chia sẻ</strong> (hình vuông có mũi tên hướng lên) → chọn <strong>Thêm vào MH chính</strong> → nhấn <strong>Thêm</strong>. Ứng dụng sẽ xuất hiện như biểu tượng trên màn hình chính.");
-        });
-
-        window.addEventListener("appinstalled", () => {
-            showInstallHelp("Đã cài ứng dụng thành công. Bạn có thể mở ứng dụng từ biểu tượng trên màn hình chính.");
-        });
-
-        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Không đăng ký được chế độ ngoại tuyến:", err));
-            });
-        }
-
+        function renderBlockedDomains() { $("blockedCountBadge").textContent = blockedDomains.length; $("blockedDomainList").innerHTML = blockedDomains.map((b, i) => `<div class="row-between text-xs"><span>${esc(b.domain)}</span><button type="button" class="btn-soft" onclick="blockedDomains.splice(${i},1);saveAll();renderAll();">Gỡ</button></div>`).join(""); }
+        function fillSampleUrls() { $("urlScanInput").value = "https://qdnd.vn\nhttps://tai-xiu-sunwin88.club"; }
+        function scanAndBlockUrls() { const kws = ["taixiu","cado","keonhacai",".bet","casino","nohu"]; $("urlScanInput").value.split(/\r?\n/).map(s => s.trim().replace(/^https?:\/\//i,"").split("/")[0].toLowerCase()).filter(Boolean).forEach(d => { if (kws.some(k => d.includes(k)) && !blockedDomains.some(x => x.domain === d)) blockedDomains.unshift({ domain: d, reason: "Từ khóa cờ bạc", time: "Vừa quét" }); }); saveAll(); renderAll(); }
+        function startSim() { clearInterval(simInterval); simInterval = setInterval(() => { const my = getMyDevice(); if (!my.locked) { my.usedSec = (my.usedSec || 0) + 1; if (my.usedSec >= (my.quotaSec || 1800)) my.locked = true; saveAll(); } renderAll(); }, 1000); }
+        function toggleRealtimeSim() { if (simInterval) { clearInterval(simInterval); simInterval = null; $("simBtn").textContent = "○ Tạm dừng"; } else { startSim(); $("simBtn").textContent = "● Đang nhận tín hiệu"; } }
         function toggleDarkMode() { document.documentElement.classList.toggle("dark"); }
+        function exportXlsx() { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(devices), "Devices"); XLSX.writeFile(wb, "Bao_Cao.xlsx"); }
+        async function exportDocx() { const { Document, Packer, Paragraph } = window.docx; const doc = new Document({ sections: [{ children: [new Paragraph("Báo cáo thiết bị: " + devices.length)] }] }); const a = document.createElement("a"); a.href = URL.createObjectURL(await Packer.toBlob(doc)); a.download = "Bao_Cao.docx"; a.click(); }
+        function exportBothFiles() { exportXlsx(); exportDocx(); }
+        function handleImportFile() { showToast("Đã nhận file."); }
+        $("registerForm").addEventListener("submit", e => { e.preventDefault(); devices.unshift({ id: "DV-" + Date.now().toString().slice(-4), name: $("regName").value, unit: $("regUnit").value, os: $("regOS").value, device: $("regDevice").value, usedMinutes: 0, limitMinutes: +$("regLimit").value || 60, online: true, apps: [] }); saveAll(); renderAll(); e.target.reset(); });
+        $("admUnlockBtn").addEventListener("click", () => { const d = devicesById[$("admTargetDevId").value]; if (d) { d.locked = false; d.quotaSec = Math.max(d.quotaSec, d.usedSec) + (+$("admExtendMin").value || 15) * 60; saveAll(); renderAll(); } });
+        $("admSetQuotaBtn").addEventListener("click", () => { const d = devicesById[$("admTargetDevId").value]; if (d) { d.quotaSec = (+$("admSetQuotaMin").value || 30) * 60; d.locked = d.usedSec >= d.quotaSec; saveAll(); renderAll(); } });
+        $("admLockBtn").addEventListener("click", () => { const d = devicesById[$("admTargetDevId").value]; if (d) { d.locked = true; saveAll(); renderAll(); } });
+        function transferAdminDeviceToCurrent() { adminOwnerDeviceId = DEV_ID; localStorage.setItem("mil_admin_owner_device_v1", DEV_ID); renderAll(); }
+        async function recheckLockStatus() { $("lockStatusMsg").textContent = getMyDevice().locked ? "Vẫn khóa." : "Đã mở."; }
     </script>
 </body>
 </html>
